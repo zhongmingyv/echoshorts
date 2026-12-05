@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>归仓 · 把各平台的收藏存进你自己的本地笔记库</title>
+<meta name="description" content="归仓：把小红书、抖音、B站、知乎、微信、CSDN、贴吧、今日头条、语雀、印象笔记、有道云笔记和浏览器书签里的收藏，连同图片和视频，保存为本地 Markdown 笔记。支持 Obsidian 和 VS Code。">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --panel: #161616;
+    --border: #2a2a2a;
+    --text: #e8e8e8;
+    --muted: #9a9a9a;
+    --accent: #e3b04b;
+    --accent-soft: rgba(227, 176, 75, 0.14);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", Roboto, sans-serif;
+    line-height: 1.75;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  header {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1080px; margin: 0 auto; padding: 18px 24px;
+  }
+  header .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; color: var(--text); }
+  header .brand img { width: 30px; height: 30px; }
+  header .spacer { flex: 1; }
+  header nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+  header nav a:hover { color: var(--text); }
+  main { max-width: 1080px; margin: 0 auto; padding: 0 24px 72px; }
+
+  .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+  .hero h1 { font-size: 40px; line-height: 1.3; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { color: #c9c9c9; font-size: 18px; margin-top: 14px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; align-items: center; }
+  .hero .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .hero .art { display: flex; justify-content: center; }
+  .hero .art img { width: 240px; height: 240px; border-radius: 40px; box-shadow: 0 20px 60px rgba(227, 176, 75, 0.18); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 10px;
+    font-weight: 600; font-size: 16px; border: 1px solid var(--accent); color: var(--accent);
+  }
+  .btn:hover { background: var(--accent-soft); }
+  .btn.primary { background: var(--accent); color: #1a1407; }
+  .btn.primary:hover { filter: brightness(1.07); background: var(--accent); }
+
+  section { margin-top: 64px; }
+  section > h2 { font-size: 26px; margin-bottom: 8px; }
+  section > p.sub { color: var(--muted); margin-bottom: 24px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 22px 20px; }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p { color: #bdbdbd; font-size: 15px; }
+  .card .icon { font-size: 24px; margin-bottom: 8px; }
+
+  .platforms { display: flex; flex-wrap: wrap; gap: 10px; }
+  .platforms span {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 16px; font-size: 15px;
+  }
+  .platforms span small { color: var(--muted); margin-left: 6px; }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .steps .card { position: relative; padding-top: 50px; }
+  .steps .card::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; top: 16px; left: 22px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #1a1407; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  pre.sample {
+    background: #121212; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
+    color: #cfcfcf; font-size: 14px; line-height: 1.7; overflow-x: auto;
+    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei", monospace;
+  }
+  pre.sample .k { color: var(--accent); }
+  pre.sample .c { color: #7d7d7d; }
+
+  .faq details { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+  .faq details p { color: #bdbdbd; margin-top: 10px; font-size: 15px; }
+
+  .download {
+    background: linear-gradient(135deg, #1b1710, #161616 60%); border: 1px solid #3a3020; border-radius: 18px;
+    padding: 36px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+  }
+  .download img { width: 88px; height: 88px; border-radius: 18px; }
+  .download .text { flex: 1; min-width: 240px; }
+  .download h2 { font-size: 24px; }
+  .download p { color: var(--muted); font-size: 15px; }
+
+  footer { border-top: 1px solid #1e1e1e; padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); text-decoration: underline; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 16px; }
+    .hero .art { order: -1; }
+    .hero .art img { width: 140px; height: 140px; border-radius: 28px; }
+    .hero h1 { font-size: 30px; }
+    .grid, .steps { grid-template-columns: 1fr; }
+    header nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="logo.png" alt="">归仓</a>
+  <div class="spacer"></div>
+  <nav>
+    <a href="#features">功能</a>
+    <a href="#how">使用方法</a>
+    <a href="#faq">常见问题</a>
+    <a href="../">EchoShorts.Win</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>各平台的收藏，<br><em>归仓</em>到你自己的笔记库</h1>
+      <p class="lead">小红书、抖音、B站、知乎、微信、语雀、有道云笔记……收藏夹里的内容连同图片、视频和附件，一键保存成本地 Markdown 笔记。不怕原文删除，不怕平台关停，随时搜索、随时重读。</p>
+      <div class="actions">
+        <a class="btn primary" id="download" href="guicang-setup.exe">⬇ 下载 Windows 版</a>
+        <a class="btn" href="#how">怎么用</a>
+      </div>
+      <div class="meta" id="meta">Windows 10 / 11 · 64 位 · 安装后自动更新</div>
+    </div>
+    <div class="art"><img src="logo.png" alt="归仓图标"></div>
+  </div>
+
+  <section id="features">
+    <h2>为什么用归仓</h2>
+    <p class="sub">收藏只是“存了个链接”，归仓帮你把内容真正存下来。</p>
+    <div class="grid">
+      <div class="card"><div class="icon">📥</div><h3>一键同步收藏夹</h3><p>登录平台后点「同步收藏」，自动把收藏夹里的内容逐条保存；也可以每 10 分钟自动检查新收藏。</p></div>
+      <div class="card"><div class="icon">🖼️</div><h3>图片、视频、附件一起存</h3><p>正文里的图片、笔记视频、有道 / 印象笔记里的附件都下载到本地，原文没了也能看。</p></div>
+      <div class="card"><div class="icon">📝</div><h3>标准 Markdown</h3><p>每条收藏一篇 .md 笔记，带来源、作者、标签等信息。Obsidian、VS Code 或任何编辑器都能直接打开。</p></div>
+      <div class="card"><div class="icon">🗂️</div><h3>保留原有目录</h3><p>语雀、有道云笔记、印象笔记按原来的文件夹层级保存，表格、代码块、公式尽量原样还原。</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>数据只在你的电脑上</h3><p>内容直接写进你选的本地文件夹，不经过我们的服务器，也不需要注册账号。</p></div>
+      <div class="card"><div class="icon">♻️</div><h3>不重复、可续传</h3><p>已保存的不会重复下载；图片没下完的会在下次同步时补齐。</p></div>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <h2>支持的平台</h2>
+    <p class="sub">每个平台在独立的浏览器窗口里登录一次即可，登录状态会被记住。</p>
+    <div class="platforms">
+      <span>小红书</span><span>抖音</span><span>哔哩哔哩</span><span>知乎</span><span>微信文件传输助手</span>
+      <span>CSDN</span><span>百度贴吧</span><span>今日头条</span><span>语雀</span><span>印象笔记</span><span>有道云笔记</span>
+      <span>浏览器书签<small>Edge / Chrome / 导入 HTML</small></span>
+    </div>
+    <p class="sub" style="margin-top:18px">可选浏览器：Microsoft Edge、Chrome for Testing（软件内一键下载）、Firefox、QQ浏览器。</p>
+  </section>
+
+  <section id="how">
+    <h2>使用方法</h2>
+    <p class="sub">四步开始，之后只需点「同步收藏」。</p>
+    <div class="steps">
+      <div class="card"><h3>下载安装</h3><p>运行安装包，无需管理员权限，几秒装好。</p></div>
+      <div class="card"><h3>选择笔记库</h3><p>点「选择…」指定一个本地文件夹，比如你的 Obsidian 库。</p></div>
+      <div class="card"><h3>打开平台并登录</h3><p>点平台按钮，在弹出的浏览器窗口里登录该平台。</p></div>
+      <div class="card"><h3>同步收藏</h3><p>点「同步收藏」，内容就会一篇篇出现在笔记库里。</p></div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <h2>保存下来是什么样</h2>
+    <p class="sub">笔记库里按来源分文件夹，每条收藏一篇笔记，附件放在旁边。</p>
+<pre class="sample"><span class="c">笔记库/</span>
+├─ 小红书/
+│  ├─ 收藏/  <span class="k">周末露营装备清单 - 6b0cda8a….md</span>
+│  └─ 附件/  01.webp  02.webp  03.mp4
+├─ 有道云笔记/
+│  └─ 收藏/工作/项目A/  <span class="k">CMS日志说明 - yd-web….md</span>
+├─ 知乎/  语雀/  哔哩哔哩/  …
+└─ 浏览器书签/  <span class="k">Edge 书签.md</span>
+
+<span class="c">---</span>
+<span class="k">title:</span> "周末露营装备清单"
+<span class="k">source:</span> "https://www.xiaohongshu.com/explore/…"
+<span class="k">author:</span> "…"
+<span class="k">tags:</span> [小红书, 收藏]
+<span class="c">---</span>
+正文……
+![](../附件/6b0cda8a…/01.webp)</pre>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>常见问题</h2>
+    <details><summary>需要先安装 Obsidian 吗？</summary><p>不需要。笔记库就是一个普通文件夹，里面是标准 Markdown 文件。软件里可以选择用 Obsidian、VS Code 或文件资源管理器打开；没装的话会带你去下载页。</p></details>
+    <details><summary>运行安装包时 Windows 提示“已保护你的电脑”怎么办？</summary><p>这是因为安装包暂未购买代码签名证书。点「更多信息」→「仍要运行」即可。安装包只从本站下载，软件更新时会校验文件的 SHA-256。</p></details>
+    <details><summary>会影响我平时用的浏览器吗？</summary><p>不会。归仓为每个浏览器使用单独的配置目录，不读写你日常浏览器的数据（浏览器书签功能只读取书签文件）。</p></details>
+    <details><summary>怎么更新？</summary><p>软件每天会自动检查一次新版本，有更新时询问你，同意后自动下载安装并重新打开；也可以点窗口底部的「检查更新」。设置和同步记录在更新后都会保留。</p></details>
+    <details><summary>收藏很多，会被平台限制吗？</summary><p>归仓按正常浏览节奏逐条读取，遇到登录或安全验证会自动暂停并提示你处理，下次同步从中断处继续。</p></details>
+    <details><summary>QQ浏览器的书签怎么导入？</summary><p>QQ浏览器的书签文件是加密的，无法直接读取。请在 QQ浏览器里「收藏 → 导出收藏」为 HTML 文件，然后在归仓点「浏览器书签 ▾ → 导入 HTML 书签文件」。</p></details>
+  </section>
+
+  <section>
+    <div class="download">
+      <img src="logo.png" alt="">
+      <div class="text">
+        <h2>下载归仓</h2>
+        <p id="meta2">适用于 Windows 10 / 11（64 位）。</p>
+      </div>
+      <a class="btn primary" href="guicang-setup.exe">⬇ 立即下载</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  意见反馈：<a href="mailto:supports@echoshorts.win?subject=%E5%BD%92%E4%BB%93%20%E6%84%8F%E8%A7%81%E5%8F%8D%E9%A6%88">supports@echoshorts.win</a>
+  <div style="margin-top:6px"><a href="../">EchoShorts.Win</a> · © 2026</div>
+</footer>
+
+<script>
+// 从 update.json 读取最新版本号、大小和发布日期，显示在下载按钮旁。
+fetch('update.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (info) {
+  var size = info.size ? '约 ' + (info.size / 1048576).toFixed(1) + ' MB' : '';
+  var parts = ['最新版本 ' + info.version, size, info.published ? info.published + ' 发布' : ''].filter(Boolean);
+  document.getElementById('meta').textContent = parts.join(' · ') + ' · Windows 10 / 11 · 64 位 · 安装后自动更新';
+  document.getElementById('meta2').textContent = '版本 ' + info.version + (size ? '，' + size : '') + '。适用于 Windows 10 / 11（64 位）。';
+}).catch(function () {});
+</script>
+</body>
+</html>
