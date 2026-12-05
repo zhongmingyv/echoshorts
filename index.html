@@ -61,6 +61,7 @@
   }
   .btn:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
   .btn.primary { background: var(--accent); color: #111; }
+  .btn[hidden] { display: none; }
   .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
   .player { --accent: var(--green); }
   .stc { --accent: var(--gold); }
@@ -159,7 +160,8 @@
           <li data-t="s4"></li>
         </ul>
         <div class="actions">
-          <a class="btn primary" data-href="stcBuy" data-t="buy"></a>
+          <!-- 购买激活码按钮暂时隐藏：去掉 hidden 即可恢复 -->
+          <a class="btn primary" data-href="stcBuy" data-t="buy" hidden></a>
           <a class="btn" data-href="stcHome" data-t="more"></a>
         </div>
       </div>
@@ -244,7 +246,7 @@
     en: {
       playerHome: 'player/home.html?lang=en-US',
       playerBuy: 'purchase.html?appid=echoshortsplayer&lang=en',
-      stcHome: 'sandtableclub/index.html?lang=en',
+      stcHome: 'https://sandtable.club/?lang=en',
       stcBuy: 'sandtableclub/buy.html?lang=en',
       gcHome: 'guicang/',
       gcDownload: 'guicang/guicang-setup.exe',
@@ -252,7 +254,7 @@
     zh: {
       playerHome: 'player/home-zh.html',
       playerBuy: 'purchase.html?appid=echoshortsplayer&lang=zh',
-      stcHome: 'sandtableclub/index.html?lang=zh',
+      stcHome: 'https://sandtable.club/?lang=zh',
       stcBuy: 'sandtableclub/buy.html?lang=zh',
       gcHome: 'guicang/',
       gcDownload: 'guicang/guicang-setup.exe',
