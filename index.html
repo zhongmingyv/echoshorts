@@ -64,10 +64,11 @@
   .btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
   .player { --accent: var(--green); }
   .stc { --accent: var(--gold); }
-  .gc { --accent: #e3b04b; grid-column: 1 / -1; flex-direction: row; align-items: stretch; }
-  .gc .shot { aspect-ratio: auto; width: 260px; flex: none; display: flex; align-items: center; justify-content: center;
+  .product[hidden] { display: none; }
+  .gc { --accent: #e3b04b; }
+  .gc .shot { display: flex; align-items: center; justify-content: center;
     background: radial-gradient(circle at 50% 45%, #2a2214, #111 70%); }
-  .gc .shot img { width: 150px; height: 150px; object-fit: contain; border-radius: 30px; }
+  .gc .shot img { width: 40%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 22%; }
   .assure {
     margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
   }
@@ -81,8 +82,6 @@
     main { padding: 8px 16px 48px; }
     .intro h1 { font-size: 26px; }
     .products, .assure { grid-template-columns: 1fr; }
-    .gc { flex-direction: column; }
-    .gc .shot { width: 100%; padding: 24px 0; }
   }
 </style>
 </head>
@@ -103,7 +102,26 @@
   </section>
 
   <section class="products">
-    <article class="product player">
+    <article class="product gc">
+      <a class="shot" data-href="gcHome"><img src="guicang/logo.png" alt="归仓"></a>
+      <div class="body">
+        <h2 data-t="gName"></h2>
+        <div class="tag" data-t="gTag"></div>
+        <ul>
+          <li data-t="g1"></li>
+          <li data-t="g2"></li>
+          <li data-t="g3"></li>
+          <li data-t="g4"></li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" data-href="gcDownload" data-t="download"></a>
+          <a class="btn" data-href="gcHome" data-t="more"></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- EchoShortsPlayer 暂时隐藏：去掉 hidden 即可恢复 -->
+    <article class="product player" hidden>
       <a class="shot" data-href="playerHome"><img src="hub/player.jpg" alt="EchoShortsPlayer"></a>
       <div class="body">
         <h2>EchoShortsPlayer</h2>
@@ -139,22 +157,6 @@
       </div>
     </article>
 
-    <article class="product gc">
-      <a class="shot" data-href="gcHome"><img src="guicang/logo.png" alt="归仓"></a>
-      <div class="body">
-        <h2 data-t="gName"></h2>
-        <div class="tag" data-t="gTag"></div>
-        <ul>
-          <li data-t="g1"></li>
-          <li data-t="g2"></li>
-          <li data-t="g3"></li>
-        </ul>
-        <div class="actions">
-          <a class="btn primary" data-href="gcDownload" data-t="download"></a>
-          <a class="btn" data-href="gcHome" data-t="more"></a>
-        </div>
-      </div>
-    </article>
   </section>
 
   <section class="assure">
@@ -194,6 +196,7 @@
       g1: 'Xiaohongshu, Douyin, Bilibili, Zhihu, WeChat, Yuque, Youdao Note and more',
       g2: 'Images, videos and attachments are downloaded alongside each note',
       g3: 'Plain Markdown files — open them in Obsidian or VS Code',
+      g4: 'Everything stays on your computer — no account needed',
       a1t: 'Instant delivery', a1: 'Your code is emailed as soon as payment clears.',
       a2t: 'Secure checkout', a2: 'Payments are handled by Paddle — cards, PayPal and more.',
       a3t: 'Real support', a3: 'Lost your email or code? Write to us and we will sort it out.',
@@ -218,9 +221,10 @@
       download: '免费下载 Windows 版',
       gName: '归仓',
       gTag: '免费软件 · 把各平台的收藏存进你自己的本地笔记库',
-      g1: '小红书、抖音、B站、知乎、微信、语雀、有道云笔记等收藏一键同步',
+      g1: '小红书、抖音、B站、知乎、语雀、有道云笔记等收藏一键同步',
       g2: '图片、视频、附件随笔记一起保存到本地',
       g3: '标准 Markdown，Obsidian、VS Code 直接打开',
+      g4: '数据只存在你的电脑上，无需注册账号',
       a1t: '即时发码', a1: '支付完成后激活码自动发送到你的邮箱。',
       a2t: '安全支付', a2: '由 Paddle 处理支付，支持银行卡、PayPal 等方式。',
       a3t: '人工售后', a3: '邮件丢了、码找不到，写信给我们就能处理。',
