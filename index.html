@@ -69,6 +69,7 @@
   .gc .shot { display: flex; align-items: center; justify-content: center;
     background: radial-gradient(circle at 50% 45%, #2a2214, #111 70%); }
   .gc .shot img { width: 40%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 22%; }
+  .assure[hidden] { display: none; }
   .assure {
     margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
   }
@@ -159,7 +160,8 @@
 
   </section>
 
-  <section class="assure">
+<!-- 即时发码 / 安全支付 / 人工售后 一排暂时隐藏：去掉 hidden 即可恢复 -->
+  <section class="assure" hidden>
     <div><b data-t="a1t"></b><span data-t="a1"></span></div>
     <div><b data-t="a2t"></b><span data-t="a2"></span></div>
     <div><b data-t="a3t"></b><span data-t="a3"></span></div>
