@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.1",
-    "url":  "https://echoshorts.win/guicang/guicang-setup-1.0.1.exe",
-    "sha256":  "c9faa905d5498d58a090bc581a81e558b20aac0454236c3db401874cc3c87c20",
-    "size":  23797561,
-    "notes":  "Edge、Chrome for Testing、QQ浏览器不再需要下载驱动，修复「驱动解压失败或版本不匹配」；Chrome for Testing 一键下载支持中文安装路径。",
+    "version":  "1.0.2",
+    "url":  "https://echoshorts.win/guicang/guicang-setup-1.0.2.exe",
+    "sha256":  "64a53094f96b7b5297d205d5ef6c008d47496ce61e0f115fe3b753667870ded0",
+    "size":  23800310,
+    "notes":  "修复 Firefox 启动时「浏览器启动工具已退出」；每次启动都检查更新，发现新版本后窗口底部一直显示更新入口；启动工具出错时显示原因并记录到 state\\worker.log。",
     "published":  "2026-12-05"
 }
