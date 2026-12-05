@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>归仓 · 把各平台的收藏存进你自己的本地笔记库</title>
-<meta name="description" content="归仓：把小红书、抖音、B站、知乎、微信、CSDN、贴吧、今日头条、语雀、印象笔记、有道云笔记和浏览器书签里的收藏，连同图片和视频，保存为本地 Markdown 笔记。支持 Obsidian 和 VS Code。">
+<meta name="description" content="归仓：把小红书、抖音、B站、知乎、微信、CSDN、贴吧、今日头条、语雀、印象笔记、有道云笔记和浏览器书签里的收藏，连同图片和视频，保存为本地 Markdown 笔记。免费下载，支持 Obsidian 和 VS Code。">
 <link rel="icon" href="favicon.ico">
 <style>
   :root {
@@ -129,7 +129,7 @@
       <h1>各平台的收藏，<br><em>归仓</em>到你自己的笔记库</h1>
       <p class="lead">小红书、抖音、B站、知乎、微信、语雀、有道云笔记……收藏夹里的内容连同图片、视频和附件，一键保存成本地 Markdown 笔记。不怕原文删除，不怕平台关停，随时搜索、随时重读。</p>
       <div class="actions">
-        <a class="btn primary" id="download" href="guicang-setup.exe">⬇ 下载 Windows 版</a>
+        <a class="btn primary" id="download" href="guicang-setup.exe">⬇ 免费下载 Windows 版</a>
         <a class="btn" href="#how">怎么用</a>
       </div>
       <div class="meta" id="meta">Windows 10 / 11 · 64 位 · 安装后自动更新</div>
@@ -209,9 +209,9 @@
       <img src="logo.png" alt="">
       <div class="text">
         <h2>下载归仓</h2>
-        <p id="meta2">适用于 Windows 10 / 11（64 位）。</p>
+        <p id="meta2">适用于 Windows 10 / 11（64 位）。免费使用。</p>
       </div>
-      <a class="btn primary" href="guicang-setup.exe">⬇ 立即下载</a>
+      <a class="btn primary" href="guicang-setup.exe">⬇ 免费下载</a>
     </div>
   </section>
 </main>
@@ -227,7 +227,7 @@ fetch('update.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { 
   var size = info.size ? '约 ' + (info.size / 1048576).toFixed(1) + ' MB' : '';
   var parts = ['最新版本 ' + info.version, size, info.published ? info.published + ' 发布' : ''].filter(Boolean);
   document.getElementById('meta').textContent = parts.join(' · ') + ' · Windows 10 / 11 · 64 位 · 安装后自动更新';
-  document.getElementById('meta2').textContent = '版本 ' + info.version + (size ? '，' + size : '') + '。适用于 Windows 10 / 11（64 位）。';
+  document.getElementById('meta2').textContent = '版本 ' + info.version + (size ? '，' + size : '') + '。适用于 Windows 10 / 11（64 位），免费使用。';
 }).catch(function () {});
 </script>
 </body>
