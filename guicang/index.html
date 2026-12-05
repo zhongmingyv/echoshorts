@@ -110,6 +110,13 @@
     header nav { display: none; }
   }
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x0mzw2pbc2");
+</script>
 </head>
 <body>
 <header>
@@ -229,6 +236,14 @@ fetch('update.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { 
   document.getElementById('meta').textContent = parts.join(' · ') + ' · Windows 10 / 11 · 64 位 · 安装后自动更新';
   document.getElementById('meta2').textContent = '版本 ' + info.version + (size ? '，' + size : '') + '。适用于 Windows 10 / 11（64 位），免费使用。';
 }).catch(function () {});
+</script>
+<script>
+// Clarity 自定义事件：统计「下载归仓」按钮的点击次数（统计脚本加载失败时不影响下载）。
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href$="guicang-setup.exe"]');
+  if (!a) return;
+  try { window.clarity && window.clarity('event', 'guicang_download'); } catch (err) {}
+}, true);
 </script>
 </body>
 </html>
