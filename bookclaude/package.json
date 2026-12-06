@@ -1,0 +1,6 @@
+{
+  "name": "bookclaude-store",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --experimental-test-isolation=none --test inquiry.test.mjs" }
+}
