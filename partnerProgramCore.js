@@ -1,6 +1,6 @@
 'use strict';
 
-const MAIL = '<a href="mailto:supports@echoshorts.win">supports@echoshorts.win</a>';
+const MAIL = '<a href="mailto:supports@echoshorts.win" data-track="cta_click" data-track-label="email_partner">supports@echoshorts.win</a>';
 
 /**
  * @param {object} L string fields: s4, aT, aS, fL, s1a,s1b,s2a,s2b,s3a,s3b, vH,v1, dT,dS, t1a,t1b,t2a,t2b,t3a,t3b,t4a,t4b, nH,n1

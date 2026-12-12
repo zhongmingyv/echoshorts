@@ -1063,7 +1063,9 @@ function applyHeroList(html, t, key) {
 }
 
 /** Same markup as home.html; replaced per locale before the privacy section. */
-const PRIVACY_SUPPORT_HTML_EN = '<p class="privacy-support-note">For technical support, please contact <a href="mailto:supports@echoshorts.win">supports@echoshorts.win</a>.</p>';
+// 统计埋点属性：模板里的英文句子带着它，翻译句子替换进去时补上
+const SUPPORT_TRACK_ATTRS = ' data-track="cta_click" data-track-label="email_support"';
+const PRIVACY_SUPPORT_HTML_EN = `<p class="privacy-support-note">For technical support, please contact <a href="mailto:supports@echoshorts.win"${SUPPORT_TRACK_ATTRS}>supports@echoshorts.win</a>.</p>`;
 
 const privacySupportByLang = {
   zh: '<p class="privacy-support-note">如需技术支持，请联系 <a href="mailto:supports@echoshorts.win">supports@echoshorts.win</a>。</p>',
@@ -1105,7 +1107,8 @@ const privacySupportByLang = {
 };
 
 function applyPrivacySupportLine(html, langKey) {
-  const line = privacySupportByLang[langKey] || PRIVACY_SUPPORT_HTML_EN;
+  const line = (privacySupportByLang[langKey] || PRIVACY_SUPPORT_HTML_EN)
+    .replace('<a href="mailto:supports@echoshorts.win">', `<a href="mailto:supports@echoshorts.win"${SUPPORT_TRACK_ATTRS}>`);
   if (!html.includes(PRIVACY_SUPPORT_HTML_EN)) return html;
   return html.replace(PRIVACY_SUPPORT_HTML_EN, line);
 }

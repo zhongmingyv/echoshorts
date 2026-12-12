@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Statistics - EchoShorts Admin</title>
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --card-bg: #1a1a1a;
+    --text: #e0e0e0;
+    --muted: #999999;
+    --primary: #4ade80;
+    --border: #2a2a2a;
+    --grid: #262626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: var(--card-bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+  .topbar h1 { font-size: 18px; font-weight: 600; }
+  .btn { padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; text-decoration: none; display: inline-block; }
+  .btn:hover { opacity: 0.85; }
+  .btn-outline { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .btn.active { background: var(--primary); color: #0f0f0f; border-color: var(--primary); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; }
+  .filters .sep { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
+  input[type=date], select { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 13px; color-scheme: dark; }
+  .status { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .status.error { color: #f87171; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .kpi .k { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+  .kpi .v { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi .s { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+  .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .card .hint { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .grid2 .card { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--grid); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.ev { cursor: pointer; }
+  tr.ev:hover td { background: #202020; }
+  tr.sub td { color: var(--muted); background: #151515; }
+  tr.sub td:first-child { padding-left: 28px; }
+  .code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
+  .bar { height: 6px; border-radius: 3px; background: var(--primary); opacity: .55; }
+  .empty { color: var(--muted); text-align: center; padding: 24px; font-size: 13px; }
+  .chart-wrap { position: relative; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .tip { position: absolute; pointer-events: none; background: #0b0b0b; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; white-space: nowrap; display: none; }
+  .tip b { font-variant-numeric: tabular-nums; }
+  details summary { cursor: pointer; font-size: 15px; font-weight: 600; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>Statistics</h1>
+  <div style="display:flex;gap:10px;">
+    <a href="admin.html" class="btn btn-outline btn-sm">← Dashboard</a>
+    <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="filters">
+    <button class="btn btn-outline btn-sm" data-days="1">今天</button>
+    <button class="btn btn-outline btn-sm" data-days="7">7 天</button>
+    <button class="btn btn-outline btn-sm" data-days="30">30 天</button>
+    <button class="btn btn-outline btn-sm" data-days="90">90 天</button>
+    <span class="sep"></span>
+    <input type="date" id="from" aria-label="开始日期"> – <input type="date" id="to" aria-label="结束日期">
+    <select id="site" aria-label="站点"><option value="">全部站点</option></select>
+    <button class="btn btn-outline btn-sm" id="refresh">刷新</button>
+    <span class="status" id="status"></span>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 id="chartTitle">每日趋势</h2>
+        <div class="hint">按本地时区分天。访客数按天去重（同一人不同天会各算一次）。</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <select id="series" aria-label="事件"></select>
+        <select id="metric" aria-label="指标"><option value="count">次数</option><option value="visitors">访客</option></select>
+      </div>
+    </div>
+    <div class="chart-wrap" id="chartWrap"><svg id="chart" width="100%" height="240" role="img"></svg><div class="tip" id="tip"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>事件明细</h2>
+    <div class="hint">点击一行展开附加信息（label）。服务端事件（订单、激活）没有访客数。</div>
+    <div class="scroll"><table id="eventTable"></table></div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:20px">
+    <div class="card"><h2>热门页面</h2><div class="hint">页面访问次数</div><div class="scroll"><table id="pageTable"></table></div></div>
+    <div class="card"><h2>来源网站</h2><div class="hint">页面访问的 referrer 域名</div><table id="refTable"></table></div>
+    <div class="card"><h2>国家 / 地区</h2><div class="hint">网页事件</div><table id="countryTable"></table></div>
+    <div class="card"><h2>语言与设备</h2><div class="hint">页面语言（html lang）与设备类型</div><table id="langTable"></table><table id="deviceTable" style="margin-top:12px"></table></div>
+  </div>
+
+  <div class="card">
+    <details id="recentBox">
+      <summary>最近的原始事件</summary>
+      <div class="hint" style="margin-top:8px">最新 100 条，用于核对埋点是否生效。</div>
+      <div class="scroll"><table id="recentTable"></table></div>
+    </details>
+  </div>
+</div>
+
+<script>
+const API = 'https://license.echoshorts.win';
+
+const EVENT_NAMES = {
+  pageview: '页面访问', download: '下载', cta_click: '按钮点击', discount_check: '验证折扣码',
+  purchase_submit: '提交购买', order_submit: '提交视频下载订单', inquiry_submit: '提交咨询',
+  order_created: '订单创建', order_paid: '支付成功', order_failed: '支付失败', license_activated: '激活码激活',
+};
+const SITE_NAMES = {
+  home: '首页', guicang: '归仓', player: 'EchoShortsPlayer', bookclaude: 'BookClaude', sandtableclub: '沙盘俱乐部',
+  echoshortsplayer: 'EchoShortsPlayer（服务端）', 'echoshorts-download': '视频下载服务', sandtable: '沙盘俱乐部（服务端）',
+};
+const evName = (e) => EVENT_NAMES[e] ? `${EVENT_NAMES[e]} <span class="code">${esc(e)}</span>` : `<span class="code">${esc(e)}</span>`;
+const siteName = (s) => s ? (SITE_NAMES[s] ? `${esc(SITE_NAMES[s])}` : `<span class="code">${esc(s)}</span>`) : '<span class="code">—</span>';
+
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+
+function authHeaders() { return { 'Authorization': 'Bearer ' + localStorage.getItem('admin_token') }; }
+function logout() { localStorage.removeItem('admin_token'); location.href = 'admin-login.html'; }
+
+function localISO(d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+function setDays(days) {
+  const to = new Date(); const from = new Date(); from.setDate(to.getDate() - days + 1);
+  document.getElementById('from').value = localISO(from);
+  document.getElementById('to').value = localISO(to);
+  markRange(days);
+}
+function markRange(days) { document.querySelectorAll('[data-days]').forEach((b) => b.classList.toggle('active', Number(b.dataset.days) === days)); }
+
+let data = null;
+const openEvents = new Set();
+
+async function load() {
+  const status = document.getElementById('status');
+  status.className = 'status'; status.textContent = '加载中…';
+  const q = new URLSearchParams({
+    from: document.getElementById('from').value,
+    to: document.getElementById('to').value,
+    tz: String(new Date().getTimezoneOffset()),
+    site: document.getElementById('site').value,
+  });
+  try {
+    const res = await fetch(`${API}/admin/stats/summary?${q}`, { headers: authHeaders() });
+    if (res.status === 401) { logout(); return; }
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || res.status);
+    data = body;
+    render();
+    status.textContent = '更新于 ' + new Date().toLocaleTimeString();
+    if (document.getElementById('recentBox').open) loadRecent();
+  } catch (err) {
+    status.className = 'status error'; status.textContent = '加载失败：' + err.message;
+  }
+}
+
+function sum(filter) { return data.byEvent.filter(filter).reduce((a, r) => a + r.count, 0); }
+
+function render() {
+  // Site filter options (keep the current choice)
+  const siteSel = document.getElementById('site'); const cur = siteSel.value;
+  siteSel.innerHTML = '<option value="">全部站点</option>' + data.sites.map((s) =>
+    `<option value="${esc(s.site)}">${esc(SITE_NAMES[s.site] || s.site || '（无）')} · ${fmt(s.count)}</option>`).join('');
+  if (cur && !data.sites.some((s) => s.site === cur)) siteSel.insertAdjacentHTML('beforeend', `<option value="${esc(cur)}">${esc(SITE_NAMES[cur] || cur)}</option>`);
+  siteSel.value = cur;
+
+  const t = data.totals;
+  const kpis = [
+    ['页面访问', t.pageviews, `${fmt(t.visitors)} 访客`],
+    ['归仓下载', sum((r) => r.site === 'guicang' && r.event === 'download'), '网页点击 + 分享链接'],
+    ['插件下载', sum((r) => r.site === 'player' && r.event === 'download'), 'EchoShortsPlayer'],
+    ['提交购买', sum((r) => r.event === 'purchase_submit' || r.event === 'order_submit'), '前端点击'],
+    ['订单创建', sum((r) => r.event === 'order_created'), '服务端'],
+    ['支付成功', sum((r) => r.event === 'order_paid'), '服务端'],
+    ['激活码激活', sum((r) => r.event === 'license_activated'), '服务端'],
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(([k, v, s]) =>
+    `<div class="kpi"><div class="k">${k}</div><div class="v">${fmt(v)}</div><div class="s">${s}</div></div>`).join('');
+
+  renderSeriesOptions();
+  renderChart();
+  renderEvents();
+  renderSimple('pageTable', ['页面', '次数', '访客'], data.pages.map((r) => [`${siteName(r.site)} <span class="code">${esc(r.page || '/')}</span>`, r.count, r.visitors]));
+  renderSimple('refTable', ['来源', '次数'], data.refs.map((r) => [esc(r.ref), r.count]), true);
+  renderSimple('countryTable', ['国家/地区', '次数', '访客'], data.countries.map((r) => [esc(r.country || '未知'), r.count, r.visitors]), true);
+  renderSimple('langTable', ['语言', '次数'], data.langs.map((r) => [esc(r.lang), r.count]), true);
+  renderSimple('deviceTable', ['设备', '次数'], data.devices.map((r) => [esc(r.device || '未知'), r.count]), true);
+}
+
+function renderSimple(id, heads, rows, withBar) {
+  const el = document.getElementById(id);
+  if (!rows.length) { el.innerHTML = `<tr><td class="empty">暂无数据</td></tr>`; return; }
+  const max = Math.max(...rows.map((r) => r[1]));
+  el.innerHTML = `<tr>${heads.map((h, i) => `<th class="${i ? 'n' : ''}">${h}</th>`).join('')}${withBar ? '<th style="width:30%"></th>' : ''}</tr>` +
+    rows.map((r) => `<tr><td>${r[0]}</td>${r.slice(1).map((v) => `<td class="n">${fmt(v)}</td>`).join('')}${withBar ? `<td><div class="bar" style="width:${Math.max(2, r[1] / max * 100)}%"></div></td>` : ''}</tr>`).join('');
+}
+
+function renderEvents() {
+  const el = document.getElementById('eventTable');
+  if (!data.byEvent.length) { el.innerHTML = `<tr><td class="empty">这个时间段还没有任何事件</td></tr>`; return; }
+  let html = '<tr><th>站点</th><th>事件</th><th class="n">次数</th><th class="n">访客</th></tr>';
+  for (const r of data.byEvent) {
+    const key = r.site + '|' + r.event;
+    const subs = data.labels.filter((l) => l.site === r.site && l.event === r.event && l.label !== '');
+    const open = openEvents.has(key);
+    html += `<tr class="ev" data-key="${esc(key)}"><td>${subs.length ? (open ? '▾ ' : '▸ ') : '&nbsp;&nbsp; '}${siteName(r.site)}</td><td>${evName(r.event)}</td><td class="n">${fmt(r.count)}</td><td class="n">${r.visitors ? fmt(r.visitors) : '—'}</td></tr>`;
+    if (open) for (const l of subs) html += `<tr class="sub"><td colspan="2">${esc(l.label)}</td><td class="n">${fmt(l.count)}</td><td class="n">${l.visitors ? fmt(l.visitors) : '—'}</td></tr>`;
+  }
+  el.innerHTML = html;
+}
+document.getElementById('eventTable').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr.ev'); if (!tr) return;
+  const k = tr.dataset.key; openEvents.has(k) ? openEvents.delete(k) : openEvents.add(k);
+  renderEvents();
+});
+
+// ── Trend chart: one series (site + event), plain SVG ──
+function seriesKeyOf(r) { return r.site + '|' + r.event; }
+function renderSeriesOptions() {
+  const sel = document.getElementById('series'); const cur = sel.value;
+  const keys = data.byEvent.map(seriesKeyOf);
+  const opts = [['*|pageview', '全部页面访问']].concat(keys.filter((k) => !k.endsWith('|pageview')).map((k) => {
+    const [s, e] = k.split('|'); return [k, `${SITE_NAMES[s] || s || '—'} · ${EVENT_NAMES[e] || e}`];
+  }));
+  sel.innerHTML = opts.map(([v, n]) => `<option value="${esc(v)}">${esc(n)}</option>`).join('');
+  sel.value = opts.some(([v]) => v === cur) ? cur : '*|pageview';
+}
+
+function dayList(from, to) {
+  const out = []; const d = new Date(from + 'T00:00:00Z'); const end = new Date(to + 'T00:00:00Z');
+  while (d <= end) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
+  return out;
+}
+
+function renderChart() {
+  const svg = document.getElementById('chart');
+  const [site, event] = document.getElementById('series').value.split('|');
+  const metric = document.getElementById('metric').value;
+  const days = dayList(data.range.from, data.range.to);
+  const byDay = Object.fromEntries(days.map((d) => [d, 0]));
+  for (const r of data.daily) {
+    if (r.event !== event || (site !== '*' && r.site !== site)) continue;
+    if (r.day in byDay) byDay[r.day] += r[metric] || 0;
+  }
+  const values = days.map((d) => byDay[d]);
+  const sel = document.getElementById('series');
+  document.getElementById('chartTitle').textContent = `每日趋势 · ${sel.options[sel.selectedIndex]?.text || ''}（${metric === 'count' ? '次数' : '访客'}）`;
+
+  const W = svg.clientWidth || 800, H = 240, L = 44, R = 16, T = 12, B = 28;
+  const max = Math.max(1, ...values);
+  const step = Math.pow(10, Math.floor(Math.log10(max)));
+  const top = Math.ceil(max / step) * step;
+  const x = (i) => L + (days.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (days.length - 1));
+  const y = (v) => T + (H - T - B) * (1 - v / top);
+  let g = '';
+  for (let i = 0; i <= 4; i++) {
+    const v = top * i / 4; const yy = y(v);
+    g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${i ? 'var(--grid)' : 'var(--border)'}" stroke-width="1"/>`;
+    g += `<text x="${L - 8}" y="${yy + 4}" text-anchor="end">${fmt(Math.round(v * 10) / 10)}</text>`;
+  }
+  const every = Math.max(1, Math.ceil(days.length / Math.max(2, Math.floor((W - L - R) / 70))));
+  // Ticks every `every` days, plus the last day unless it would crowd the previous tick
+  const last = days.length - 1;
+  days.forEach((d, i) => {
+    const show = i === last || (i % every === 0 && last - i >= every);
+    if (show) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${d.slice(5)}</text>`;
+  });
+  const pts = values.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+  if (days.length > 1) g += `<polyline points="${pts}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  values.forEach((v, i) => { if (days.length <= 31 || i === days.length - 1) g += `<circle cx="${x(i)}" cy="${y(v)}" r="${days.length <= 31 ? 3 : 4}" fill="var(--primary)" stroke="var(--card-bg)" stroke-width="2"/>`; });
+  g += `<line id="cross" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>`;
+  g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('aria-label', `${document.getElementById('chartTitle').textContent}，合计 ${fmt(values.reduce((a, b) => a + b, 0))}`);
+  svg.innerHTML = g;
+
+  const tip = document.getElementById('tip'); const cross = svg.querySelector('#cross');
+  const hit = svg.querySelector('#hit');
+  hit.addEventListener('mousemove', (e) => {
+    const rect = svg.getBoundingClientRect();
+    const px = (e.clientX - rect.left) * (W / rect.width);
+    const i = Math.max(0, Math.min(days.length - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, days.length - 1)))));
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    tip.innerHTML = `${days[i]}<br><b>${fmt(values[i])}</b> ${metric === 'count' ? '次' : '访客'}`;
+    tip.style.display = 'block';
+    const left = x(i) * rect.width / W;
+    tip.style.left = Math.min(rect.width - tip.offsetWidth, Math.max(0, left + 12)) + 'px';
+    tip.style.top = '8px';
+  });
+  hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); });
+}
+
+async function loadRecent() {
+  const el = document.getElementById('recentTable');
+  el.innerHTML = '<tr><td class="empty">加载中…</td></tr>';
+  try {
+    const res = await fetch(`${API}/admin/stats/events?limit=100`, { headers: authHeaders() });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || res.status);
+    if (!body.events.length) { el.innerHTML = '<tr><td class="empty">暂无数据</td></tr>'; return; }
+    el.innerHTML = '<tr><th>时间</th><th>来源</th><th>站点</th><th>事件</th><th>label</th><th>页面</th><th>语言</th><th>国家</th><th>设备</th></tr>' +
+      body.events.map((r) => `<tr><td class="code">${new Date(r.ts).toLocaleString()}</td><td>${esc(r.source)}</td><td>${esc(r.site)}</td><td class="code">${esc(r.event)}</td><td>${esc(r.label)}</td><td class="code">${esc(r.page)}</td><td>${esc(r.lang)}</td><td>${esc(r.country)}</td><td>${esc(r.device)}</td></tr>`).join('');
+  } catch (err) {
+    el.innerHTML = `<tr><td class="empty">加载失败：${esc(err.message)}</td></tr>`;
+  }
+}
+
+document.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { setDays(Number(b.dataset.days)); load(); }));
+['from', 'to'].forEach((id) => document.getElementById(id).addEventListener('change', () => { markRange(0); load(); }));
+document.getElementById('site').addEventListener('change', load);
+document.getElementById('refresh').addEventListener('click', load);
+document.getElementById('series').addEventListener('change', renderChart);
+document.getElementById('metric').addEventListener('change', renderChart);
+document.getElementById('recentBox').addEventListener('toggle', (e) => { if (e.target.open) loadRecent(); });
+window.addEventListener('resize', () => { if (data) renderChart(); });
+
+(async function init() {
+  if (!localStorage.getItem('admin_token')) { location.href = 'admin-login.html'; return; }
+  setDays(7);
+  load();
+})();
+</script>
+</body>
+</html>

@@ -93,6 +93,7 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "x0mzw2pbc2");
 </script>
+<script src="/stats.js" data-site="home" defer></script>
 </head>
 <body>
 <header>
@@ -112,7 +113,7 @@
 
   <section class="products">
     <article class="product gc">
-      <a class="shot" data-href="gcHome"><img src="guicang/logo.png" alt="归仓"></a>
+      <a class="shot" data-href="gcHome" data-track="cta_click" data-track-label="gc_home_image"><img src="guicang/logo.png" alt="归仓"></a>
       <div class="body">
         <h2 data-t="gName"></h2>
         <div class="tag" data-t="gTag"></div>
@@ -123,15 +124,15 @@
           <li data-t="g4"></li>
         </ul>
         <div class="actions">
-          <a class="btn primary" data-href="gcDownload" data-t="download"></a>
-          <a class="btn" data-href="gcHome" data-t="more"></a>
+          <a class="btn primary" data-href="gcDownload" data-t="download" data-track="download" data-track-site="guicang" data-track-label="home_card"></a>
+          <a class="btn" data-href="gcHome" data-t="more" data-track="cta_click" data-track-label="gc_home"></a>
         </div>
       </div>
     </article>
 
     <!-- EchoShortsPlayer 暂时隐藏：去掉 hidden 即可恢复 -->
     <article class="product player" hidden>
-      <a class="shot" data-href="playerHome"><img src="hub/player.jpg" alt="EchoShortsPlayer"></a>
+      <a class="shot" data-href="playerHome" data-track="cta_click" data-track-label="player_home_image"><img src="hub/player.jpg" alt="EchoShortsPlayer"></a>
       <div class="body">
         <h2>EchoShortsPlayer</h2>
         <div class="tag" data-t="pTag"></div>
@@ -142,14 +143,14 @@
           <li data-t="p4"></li>
         </ul>
         <div class="actions">
-          <a class="btn primary" data-href="playerBuy" data-t="buy"></a>
-          <a class="btn" data-href="playerHome" data-t="more"></a>
+          <a class="btn primary" data-href="playerBuy" data-t="buy" data-track="cta_click" data-track-label="player_buy"></a>
+          <a class="btn" data-href="playerHome" data-t="more" data-track="cta_click" data-track-label="player_home"></a>
         </div>
       </div>
     </article>
 
     <article class="product stc">
-      <a class="shot" data-href="stcHome"><img src="hub/sandtableclub.jpg" alt="SandTable Club"></a>
+      <a class="shot" data-href="stcHome" data-track="cta_click" data-track-label="stc_home_image"><img src="hub/sandtableclub.jpg" alt="SandTable Club"></a>
       <div class="body">
         <h2 data-t="sName"></h2>
         <div class="tag" data-t="sTag"></div>
@@ -161,8 +162,8 @@
         </ul>
         <div class="actions">
           <!-- 购买激活码按钮暂时隐藏：去掉 hidden 即可恢复 -->
-          <a class="btn primary" data-href="stcBuy" data-t="buy" hidden></a>
-          <a class="btn" data-href="stcHome" data-t="more"></a>
+          <a class="btn primary" data-href="stcBuy" data-t="buy" data-track="cta_click" data-track-label="stc_buy" hidden></a>
+          <a class="btn" data-href="stcHome" data-t="more" data-track="cta_click" data-track-label="stc_home"></a>
         </div>
       </div>
     </article>
@@ -178,7 +179,7 @@
 </main>
 
 <footer>
-  <span data-t="support"></span> <a href="mailto:supports@echoshorts.win">supports@echoshorts.win</a>
+  <span data-t="support"></span> <a href="mailto:supports@echoshorts.win" data-track="cta_click" data-track-label="email">supports@echoshorts.win</a>
   <div style="margin-top: 6px;">© 2026 EchoShorts.Win</div>
 </footer>
 

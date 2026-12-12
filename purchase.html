@@ -288,6 +288,14 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "x0mzw2pbc2");
 </script>
+<script src="/stats.js" data-site="purchase" data-pageview="off" defer></script>
+<script>
+// 统计：购买流程按 appid 记页面访问
+document.addEventListener('DOMContentLoaded', function () {
+  var appid = new URLSearchParams(location.search).get('appid') || '';
+  window.esTrack && window.esTrack('pageview', appid);
+});
+</script>
 </head>
 <body>
 
@@ -991,6 +999,7 @@ async function applyDiscount() {
     const res = await fetch(`${API_BASE}/check-discount?appid=${encodeURIComponent(appid)}&code=${encodeURIComponent(code)}`);
     const data = await res.json();
 
+    window.esTrack && window.esTrack('discount_check', appid + ':' + (data.valid ? 'valid' : (data.reason || 'invalid')));
     if (data.valid) {
       appliedDiscount = { code: code, priceId: data.priceId, money: data.money, priceName: data.priceName };
       showDiscountMsg(data.priceName || t('discountApplied'), 'success');
@@ -1028,6 +1037,7 @@ async function handlePay() {
   const btn = document.getElementById('payBtn');
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span>' + t('processing');
+  window.esTrack && window.esTrack('purchase_submit', appid + (discountCode ? ':discount' : ''));
 
   try {
     const resp = await fetch(`${API_BASE}/purchase`, {

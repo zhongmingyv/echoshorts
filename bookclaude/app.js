@@ -75,6 +75,7 @@ form.addEventListener('submit', async event => {
       };
       throw new Error(errors[result.error] || '咨询暂未提交成功，请稍后重试，或直接发送邮件联系我们。');
     }
+    window.esTrack && window.esTrack('inquiry_submit', payload.interest);
     status.className = 'form-status success';
     status.textContent = '提交成功！我们会通过你留下的联系方式与你沟通，请留意消息。';
     form.reset(); updateContactType(); lastPayload = ''; requestId = '';

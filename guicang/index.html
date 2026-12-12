@@ -117,6 +117,7 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "x0mzw2pbc2");
 </script>
+<script src="/stats.js" data-site="guicang" defer></script>
 </head>
 <body>
 <header>
@@ -125,6 +126,7 @@
   <nav>
     <a href="#features">功能</a>
     <a href="#how">使用方法</a>
+    <a href="#security">安全</a>
     <a href="#faq">常见问题</a>
     <a href="../">EchoShorts.Win</a>
   </nav>
@@ -136,7 +138,7 @@
       <h1>各平台的收藏，<br><em>归仓</em>到你自己的笔记库</h1>
       <p class="lead">小红书、抖音、B站、知乎、微信、语雀、有道云笔记……收藏夹里的内容连同图片、视频和附件，一键保存成本地 Markdown 笔记。不怕原文删除，不怕平台关停，随时搜索、随时重读。</p>
       <div class="actions">
-        <a class="btn primary" id="download" href="guicang-setup.exe">⬇ 免费下载 Windows 版</a>
+        <a class="btn primary" id="download" href="guicang-setup.exe" data-track="download" data-track-label="hero">⬇ 免费下载 Windows 版</a>
         <a class="btn" href="#how">怎么用</a>
       </div>
       <div class="meta" id="meta">Windows 10 / 11 · 64 位 · 安装后自动更新</div>
@@ -201,6 +203,19 @@
 ![](../附件/6b0cda8a…/01.webp)</pre>
   </section>
 
+  <section id="security">
+    <h2>软件安全</h2>
+    <p class="sub">归仓不上传你的任何数据。下载的内容直接保存在你自己的电脑上。</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🚫</div><h3>任何数据都不上传</h3><p>收藏内容、图片视频、账号信息和同步记录都不会发到我们或任何第三方的服务器。我们没有收集这些数据的后台。</p></div>
+      <div class="card"><div class="icon">💾</div><h3>下载后直接存到本地</h3><p>内容从平台下载后直接写进你选的本地文件夹，不经过中转服务器。文件归你所有，删掉文件夹就彻底删掉了。</p></div>
+      <div class="card"><div class="icon">👤</div><h3>无需注册账号</h3><p>归仓本身没有账号体系。平台登录在独立的浏览器窗口里完成，账号密码直接提交给平台，归仓不保存也不读取。</p></div>
+      <div class="card"><div class="icon">🧱</div><h3>与日常浏览器隔离</h3><p>使用单独的浏览器配置目录，不读写你平时浏览器里的密码、Cookie 和历史记录（书签功能只读取书签文件）。</p></div>
+      <div class="card"><div class="icon">✅</div><h3>更新包会校验</h3><p>安装包只在本站发布。自动更新时会校验文件的 SHA-256，校验不通过就不安装。</p></div>
+      <div class="card"><div class="icon">🔌</div><h3>只连接必要的地址</h3><p>同步时只访问你登录的平台本身；与本站的唯一通信是检查新版本，不附带任何个人数据。</p></div>
+    </div>
+  </section>
+
   <section id="faq" class="faq">
     <h2>常见问题</h2>
     <details><summary>需要先安装 Obsidian 吗？</summary><p>不需要。笔记库就是一个普通文件夹，里面是标准 Markdown 文件。软件里可以选择用 Obsidian、VS Code 或文件资源管理器打开；没装的话会带你去下载页。</p></details>
@@ -218,13 +233,13 @@
         <h2>下载归仓</h2>
         <p id="meta2">适用于 Windows 10 / 11（64 位）。免费使用。</p>
       </div>
-      <a class="btn primary" href="guicang-setup.exe">⬇ 免费下载</a>
+      <a class="btn primary" href="guicang-setup.exe" data-track="download" data-track-label="bottom">⬇ 免费下载</a>
     </div>
   </section>
 </main>
 
 <footer>
-  意见反馈：<a href="mailto:supports@echoshorts.win?subject=%E5%BD%92%E4%BB%93%20%E6%84%8F%E8%A7%81%E5%8F%8D%E9%A6%88">supports@echoshorts.win</a>
+  意见反馈：<a data-track="cta_click" data-track-label="email" href="mailto:supports@echoshorts.win?subject=%E5%BD%92%E4%BB%93%20%E6%84%8F%E8%A7%81%E5%8F%8D%E9%A6%88">supports@echoshorts.win</a>
   <div style="margin-top:6px"><a href="../">EchoShorts.Win</a> · © 2026</div>
 </footer>
 
