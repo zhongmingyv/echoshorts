@@ -30,11 +30,16 @@
   input[type=date], select { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 13px; color-scheme: dark; }
   .status { color: var(--muted); font-size: 13px; margin-left: auto; }
   .status.error { color: #f87171; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; align-items: start; }
   .kpi { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
   .kpi .k { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
   .kpi .v { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .kpi .s { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .kpi .k .code { margin-left: 4px; }
+  .kpi ul { list-style: none; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .kpi li { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); padding: 2px 0; }
+  .kpi li b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .kpi li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 20px; }
   .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
   .card .hint { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
@@ -131,6 +136,7 @@ const EVENT_NAMES = {
 };
 const SITE_NAMES = {
   home: '首页', guicang: '归仓', player: 'EchoShortsPlayer', bookclaude: 'BookClaude', sandtableclub: '沙盘俱乐部',
+  purchase: '购买流程', 'video-download': '视频下载',
   echoshortsplayer: 'EchoShortsPlayer（服务端）', 'echoshorts-download': '视频下载服务', sandtable: '沙盘俱乐部（服务端）',
 };
 const evName = (e) => EVENT_NAMES[e] ? `${EVENT_NAMES[e]} <span class="code">${esc(e)}</span>` : `<span class="code">${esc(e)}</span>`;
@@ -177,7 +183,14 @@ async function load() {
   }
 }
 
-function sum(filter) { return data.byEvent.filter(filter).reduce((a, r) => a + r.count, 0); }
+// 每种事件一张卡：总数 + 访客，下面按站点列出全部子项
+function kpiCard(ev) {
+  const sites = data.byEvent.filter((r) => r.event === ev.event);
+  const items = sites.map((r) => `<li><span>${siteName(r.site)}</span><b>${fmt(r.count)}</b></li>`).join('');
+  return `<div class="kpi"><div class="k">${evName(ev.event)}</div><div class="v">${fmt(ev.count)}</div>` +
+    `<div class="s">${ev.visitors ? fmt(ev.visitors) + ' 访客' : '服务端事件'}</div>` +
+    (sites.length > 1 || (sites[0] && sites[0].site) ? `<ul>${items}</ul>` : '') + `</div>`;
+}
 
 function render() {
   // Site filter options (keep the current choice)
@@ -187,18 +200,10 @@ function render() {
   if (cur && !data.sites.some((s) => s.site === cur)) siteSel.insertAdjacentHTML('beforeend', `<option value="${esc(cur)}">${esc(SITE_NAMES[cur] || cur)}</option>`);
   siteSel.value = cur;
 
-  const t = data.totals;
-  const kpis = [
-    ['页面访问', t.pageviews, `${fmt(t.visitors)} 访客`],
-    ['归仓下载', sum((r) => r.site === 'guicang' && r.event === 'download'), '网页点击 + 分享链接'],
-    ['插件下载', sum((r) => r.site === 'player' && r.event === 'download'), 'EchoShortsPlayer'],
-    ['提交购买', sum((r) => r.event === 'purchase_submit' || r.event === 'order_submit'), '前端点击'],
-    ['订单创建', sum((r) => r.event === 'order_created'), '服务端'],
-    ['支付成功', sum((r) => r.event === 'order_paid'), '服务端'],
-    ['激活码激活', sum((r) => r.event === 'license_activated'), '服务端'],
-  ];
-  document.getElementById('kpis').innerHTML = kpis.map(([k, v, s]) =>
-    `<div class="kpi"><div class="k">${k}</div><div class="v">${fmt(v)}</div><div class="s">${s}</div></div>`).join('');
+  const events = [...data.events].sort((a, b) => (b.event === 'pageview') - (a.event === 'pageview') || b.count - a.count);
+  document.getElementById('kpis').innerHTML = events.length
+    ? events.map(kpiCard).join('')
+    : '<div class="kpi"><div class="k">这个时间段还没有任何事件</div><div class="v">0</div></div>';
 
   renderSeriesOptions();
   renderChart();
