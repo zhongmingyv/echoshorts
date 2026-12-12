@@ -32,6 +32,7 @@
   .filters .sep { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
   input[type=date], input[type=search], select { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 13px; color-scheme: dark; }
   input[type=search] { width: 180px; }
+  select.active-filter { border-color: var(--primary); color: var(--primary); }
   .status { color: var(--muted); font-size: 13px; margin-left: auto; }
   .status.error { color: var(--danger); }
   .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
@@ -56,6 +57,9 @@
   .tag.regressed { color: var(--warn); border-color: #5b4a1f; }
   .tag.new { color: var(--primary); border-color: #1f4b2f; }
   .tag.server { color: #93c5fd; border-color: #1e3a5f; }
+  .tag.label { color: #c4b5fd; border-color: #3b2f63; cursor: pointer; }
+  .tag.label:hover { border-color: #c4b5fd; }
+  .tag.app { color: var(--text); }
   .code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); word-break: break-all; }
   pre { font-family: ui-monospace, Consolas, monospace; font-size: 12px; line-height: 1.5; background: #0b0b0b; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; white-space: pre; color: #cfcfcf; max-height: 320px; }
   .detail { background: #151515; }
@@ -93,7 +97,9 @@
     <button class="btn btn-outline btn-sm" data-days="90">90 天</button>
     <span class="sep"></span>
     <input type="date" id="from" aria-label="开始日期"> – <input type="date" id="to" aria-label="结束日期">
-    <select id="site" aria-label="站点"><option value="">全部站点</option></select>
+    <select id="site" aria-label="App"><option value="">全部 App</option></select>
+    <select id="kind" aria-label="类型"><option value="">全部类型</option></select>
+    <select id="tag" aria-label="标签"><option value="">全部标签</option></select>
     <input type="search" id="q" placeholder="搜索报错内容 / 文件" aria-label="搜索">
     <button class="btn btn-outline btn-sm" id="refresh">刷新</button>
     <span class="status" id="status"></span>
@@ -109,7 +115,7 @@
 
   <div class="card">
     <h2>报错列表</h2>
-    <div class="hint">相同的报错（同站点、同类型、同内容、同出错位置）合并成一行。点击一行查看堆栈和最近的发生记录。已解决的报错再次出现时会自动重新打开，并标记为「复发」。</div>
+    <div class="hint">相同的报错（同 App、同类型、同内容、同出错位置）合并成一行。点击紫色 #标签 可直接按该标签过滤。点击一行查看堆栈和最近的发生记录。已解决的报错再次出现时会自动重新打开，并标记为「复发」。</div>
     <div class="tabs" id="tabs"></div>
     <div class="scroll"><table id="groupTable"></table></div>
   </div>
@@ -122,8 +128,9 @@ const API = 'https://license.echoshorts.win';
 const SITE_NAMES = {
   home: '首页', guicang: '归仓', player: 'EchoShortsPlayer', bookclaude: 'BookClaude', sandtableclub: '沙盘俱乐部',
   purchase: '购买流程', 'video-download': '视频下载', worker: 'License Worker',
+  echoshortsplayer: 'EchoShortsPlayer（服务端）', 'echoshorts-download': '视频下载服务', sandtable: '沙盘俱乐部（服务端）',
 };
-const KIND_NAMES = { error: 'JS 报错', rejection: 'Promise 未处理', resource: '资源加载失败', manual: '手动上报' };
+const KIND_NAMES = { error: '运行报错', rejection: 'Promise 未处理', resource: '资源加载失败', manual: '手动上报' };
 const STATUS_TABS = [['open', '未处理'], ['resolved', '已解决'], ['ignored', '已忽略'], ['all', '全部']];
 
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -171,6 +178,8 @@ async function load() {
     to: document.getElementById('to').value,
     tz: String(new Date().getTimezoneOffset()),
     site: document.getElementById('site').value,
+    kind: document.getElementById('kind').value,
+    tag: document.getElementById('tag').value,
     status,
     q: document.getElementById('q').value.trim(),
   });
@@ -184,11 +193,9 @@ async function load() {
 }
 
 function render() {
-  const siteSel = document.getElementById('site'); const cur = siteSel.value;
-  siteSel.innerHTML = '<option value="">全部站点</option>' + data.sites.map((s) =>
-    `<option value="${esc(s.site)}">${esc(SITE_NAMES[s.site] || s.site || '（无）')} · ${fmt(s.count)}</option>`).join('');
-  if (cur && !data.sites.some((s) => s.site === cur)) siteSel.insertAdjacentHTML('beforeend', `<option value="${esc(cur)}">${esc(SITE_NAMES[cur] || cur)}</option>`);
-  siteSel.value = cur;
+  fillSelect('site', '全部 App', data.sites.map((r) => [r.site, SITE_NAMES[r.site] || r.site || '（无）', r.count]));
+  fillSelect('kind', '全部类型', data.kinds.map((r) => [r.kind, KIND_NAMES[r.kind] || r.kind, r.count]));
+  fillSelect('tag', '全部标签', data.tags.map((r) => [r.tag, '#' + r.tag, r.count]));
 
   const t = data.totals;
   const regressed = data.groups.filter((g) => g.regressed && g.status === 'open').length;
@@ -209,6 +216,21 @@ function render() {
   renderGroups();
 }
 
+// Options come from the data in the range; the current choice is kept even if it has no data now.
+function fillSelect(id, allLabel, rows) {
+  const sel = document.getElementById(id); const cur = sel.value;
+  sel.innerHTML = `<option value="">${allLabel}</option>` + rows.map(([v, name, n]) =>
+    `<option value="${esc(v)}">${esc(name)} · ${fmt(n)}</option>`).join('');
+  if (cur && !rows.some(([v]) => v === cur)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(cur)}">${esc(cur)} · 0</option>`);
+  sel.value = cur;
+  sel.classList.toggle('active-filter', !!cur);
+}
+
+function setFilter(id, value) {
+  document.getElementById(id).value = value;
+  openFp = null; load();
+}
+
 function renderGroups() {
   const el = document.getElementById('groupTable');
   if (!data.groups.length) {
@@ -219,12 +241,13 @@ function renderGroups() {
   for (const g of data.groups) {
     const isNew = g.first_seen >= Date.parse(data.range.from + 'T00:00:00') ;
     const tags = [
-      `<span class="tag">${siteName(g.site)}</span>`,
-      `<span class="tag">${esc(KIND_NAMES[g.kind] || g.kind)}</span>`,
+      `<span class="tag app">${siteName(g.site)}</span>`,
+      g.source === 'server' ? '' : `<span class="tag">${esc(KIND_NAMES[g.kind] || g.kind)}</span>`,
       g.source === 'server' ? '<span class="tag server">服务端</span>' : '',
       g.regressed && g.status === 'open' ? '<span class="tag regressed">复发</span>' : '',
       isNew ? '<span class="tag new">新</span>' : '',
       status === 'all' && g.status !== 'open' ? `<span class="tag">${g.status === 'resolved' ? '已解决' : '已忽略'}</span>` : '',
+      ...(g.tags ? g.tags.split(',') : []).map((t) => `<span class="tag label" data-tag="${esc(t)}" title="只看这个标签">#${esc(t)}</span>`),
       g.file ? `<span class="code">${esc(g.file)}</span>` : '',
     ].join('');
     const open = openFp === g.fingerprint;
@@ -258,10 +281,10 @@ function renderDetail(g) {
     (isServer ? '' : `<div class="split"><div><h3>浏览器 / 系统</h3>${small(d.browsers, (r) => esc([r.browser, r.os].filter(Boolean).join(' · ') || '未知'))}</div>` +
       `<div><h3>页面</h3>${small(d.pages, (r) => `<span class="code">${esc(r.page || '—')}</span>`)}</div></div>`) +
     `<h3>最近的发生记录（最多 50 条）</h3><div class="scroll"><table>` +
-    `<tr><th>时间</th><th>${isServer ? '请求' : '页面'}</th>${isServer ? '' : '<th>浏览器</th><th>设备</th><th>国家</th><th>语言</th><th>版本</th>'}<th>内容</th></tr>` +
+    `<tr><th>时间</th><th>${isServer ? '请求' : '页面'}</th>${isServer ? '' : '<th>浏览器</th><th>设备</th><th>国家</th><th>语言</th><th>版本</th>'}<th>标签</th><th>内容</th></tr>` +
     d.events.map((e) => `<tr><td class="code" style="white-space:nowrap">${new Date(e.ts).toLocaleString()}</td><td class="code">${esc(e.page)}</td>` +
       (isServer ? '' : `<td>${esc([e.browser, e.os].filter(Boolean).join(' · '))}</td><td>${esc(e.device)}</td><td>${esc(e.country)}</td><td>${esc(e.lang)}</td><td>${esc(e.release)}</td>`) +
-      `<td>${esc(e.message)}</td></tr>`).join('') +
+      `<td>${(e.tags ? e.tags.split(',') : []).map((t) => '#' + esc(t)).join(' ')}</td><td>${esc(e.message)}</td></tr>`).join('') +
     `</table></div>`;
 }
 
@@ -272,6 +295,8 @@ async function loadDetail(fp) {
 }
 
 document.getElementById('groupTable').addEventListener('click', async (e) => {
+  const chip = e.target.closest('[data-tag]');
+  if (chip) { e.stopPropagation(); setFilter('tag', chip.dataset.tag); return; }
   const act = e.target.closest('[data-act]');
   if (act) {
     e.stopPropagation();
@@ -366,7 +391,7 @@ let qTimer = null;
 document.getElementById('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(load, 300); });
 document.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => { setDays(Number(b.dataset.days)); load(); }));
 ['from', 'to'].forEach((id) => document.getElementById(id).addEventListener('change', () => { markRange(0); load(); }));
-document.getElementById('site').addEventListener('change', load);
+['site', 'kind', 'tag'].forEach((id) => document.getElementById(id).addEventListener('change', () => { openFp = null; load(); }));
 document.getElementById('refresh').addEventListener('click', load);
 window.addEventListener('resize', () => { if (data) renderChart(); });
 
