@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "url": "https://echoshorts.win/huiying/huiying-setup-1.0.0.exe",
+  "sha256": "8ae5f4ed049eac234a61b732364f2c62d03f042d18d6ee299102f3efcd0533f8",
+  "size": 23657043,
+  "notes": "回影首个版本：自动识别网页里的 MP4 / M3U8 视频，按标签页分组，带缩略图和原地预览，支持断点续传和自动更新。",
+  "notes_en": "First release of EchoShorts: finds MP4 / M3U8 videos on web pages, groups them by tab with thumbnails and inline preview, with resumable downloads and automatic updates.",
+  "published": "2026-12-13"
+}

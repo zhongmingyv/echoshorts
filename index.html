@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EchoShorts.Win</title>
-<meta name="description" content="EchoShorts.Win — official site for Guicang (归仓) and SandTable Club: downloads, activation codes and support.">
+<meta name="description" content="EchoShorts.Win — official site for Guicang (归仓), EchoShorts (回影) and SandTable Club: downloads, activation codes and support.">
 <style>
   :root {
     --bg: #0f0f0f;
@@ -70,6 +70,10 @@
   .gc .shot { display: flex; align-items: center; justify-content: center;
     background: radial-gradient(circle at 50% 45%, #2a2214, #111 70%); }
   .gc .shot img { width: 40%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 22%; }
+  .hy { --accent: #9d8cff; }
+  .hy .shot { display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #211c3a, #111 70%); }
+  .hy .shot img { width: 40%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 22%; }
   .assure[hidden] { display: none; }
   .assure {
     margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
@@ -126,6 +130,24 @@
         <div class="actions">
           <a class="btn primary" data-href="gcDownload" data-t="download" data-track="download" data-track-site="guicang" data-track-label="home_card"></a>
           <a class="btn" data-href="gcHome" data-t="more" data-track="cta_click" data-track-label="gc_home"></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product hy">
+      <a class="shot" data-href="hyHome" data-track="cta_click" data-track-label="hy_home_image"><img src="huiying/logo.png" alt="回影 EchoShorts"></a>
+      <div class="body">
+        <h2 data-t="hName"></h2>
+        <div class="tag" data-t="hTag"></div>
+        <ul>
+          <li data-t="h1x"></li>
+          <li data-t="h2x"></li>
+          <li data-t="h3x"></li>
+          <li data-t="h4x"></li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" data-href="hyDownload" data-t="download" data-track="download" data-track-site="huiying" data-track-label="home_card"></a>
+          <a class="btn" data-href="hyHome" data-t="more" data-track="cta_click" data-track-label="hy_home"></a>
         </div>
       </div>
     </article>
@@ -209,6 +231,12 @@
       g2: 'Images, videos and attachments are downloaded alongside each note',
       g3: 'Plain Markdown files — open them in Obsidian or VS Code',
       g4: 'Everything stays on your computer — no account needed',
+      hName: 'EchoShorts 回影',
+      hTag: 'Free · Save the videos you are watching in your browser',
+      h1x: 'Finds MP4 and M3U8 videos on any page automatically',
+      h2x: 'Thumbnails and durations show which video is which',
+      h3x: 'Grouped by browser tab, with inline preview',
+      h4x: 'Resumable downloads, merged into a single MP4',
       a1t: 'Instant delivery', a1: 'Your code is emailed as soon as payment clears.',
       a2t: 'Secure checkout', a2: 'Payments are handled by Paddle — cards, PayPal and more.',
       a3t: 'Real support', a3: 'Lost your email or code? Write to us and we will sort it out.',
@@ -237,6 +265,12 @@
       g2: '图片、视频、附件随笔记一起保存到本地',
       g3: '标准 Markdown，Obsidian、VS Code 直接打开',
       g4: '数据只存在你的电脑上，无需注册账号',
+      hName: '回影',
+      hTag: '免费软件 · 网页里正在播放的视频，一键存下来',
+      h1x: '自动识别网页里的 MP4 和 M3U8 视频',
+      h2x: '缩略图和时长帮你分清要下的是哪一个',
+      h3x: '按浏览器标签页分组，可以直接预览',
+      h4x: '断点续传，下载后合并成一个 MP4',
       a1t: '即时发码', a1: '支付完成后激活码自动发送到你的邮箱。',
       a2t: '安全支付', a2: '由 Paddle 处理支付，支持银行卡、PayPal 等方式。',
       a3t: '人工售后', a3: '邮件丢了、码找不到，写信给我们就能处理。',
@@ -251,6 +285,8 @@
       stcBuy: 'sandtableclub/buy.html?lang=en',
       gcHome: 'guicang/',
       gcDownload: 'guicang/guicang-setup.exe',
+      hyHome: 'huiying/?lang=en',
+      hyDownload: 'huiying/huiying-setup.exe',
     },
     zh: {
       playerHome: 'player/home-zh.html',
@@ -259,6 +295,8 @@
       stcBuy: 'sandtableclub/buy.html?lang=zh',
       gcHome: 'guicang/',
       gcDownload: 'guicang/guicang-setup.exe',
+      hyHome: 'huiying/?lang=zh',
+      hyDownload: 'huiying/huiying-setup.exe',
     },
   };
 
@@ -286,11 +324,12 @@
 })();
 </script>
 <script>
-// Clarity 自定义事件：统计「下载归仓」按钮的点击次数（统计脚本加载失败时不影响下载）。
+// Clarity 自定义事件：统计首页「下载归仓」「下载回影」按钮的点击次数（统计脚本加载失败时不影响下载）。
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href$="guicang-setup.exe"]');
+  var a = e.target.closest && e.target.closest('a[href$="guicang-setup.exe"], a[href$="huiying-setup.exe"]');
   if (!a) return;
-  try { window.clarity && window.clarity('event', 'guicang_download_home'); } catch (err) {}
+  var name = /huiying/.test(a.getAttribute('href')) ? 'huiying_download_home' : 'guicang_download_home';
+  try { window.clarity && window.clarity('event', name); } catch (err) {}
 }, true);
 </script>
 </body>

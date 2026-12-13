@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>回影 EchoShorts · 网页里正在播放的视频，一键存下来</title>
+<meta name="description" content="回影 EchoShorts：带着视频嗅探扩展打开浏览器，自动识别网页里的 MP4 和 M3U8 视频，按标签页分组、显示缩略图，一键下载为 MP4，支持断点续传。免费 Windows 软件。">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --panel: #161616;
+    --border: #2a2a2a;
+    --text: #e8e8e8;
+    --muted: #9a9a9a;
+    --accent: #9d8cff;
+    --accent-soft: rgba(157, 140, 255, 0.14);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", Roboto, sans-serif;
+    line-height: 1.75;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  header {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 1080px; margin: 0 auto; padding: 18px 24px;
+  }
+  header .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; color: var(--text); }
+  header .brand img { width: 30px; height: 30px; }
+  header .spacer { flex: 1; }
+  header nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+  header nav a:hover { color: var(--text); }
+  #lang {
+    margin-left: 22px; background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 14px; cursor: pointer;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 0 24px 72px; }
+
+  .hero { text-align: center; padding: 40px 0 8px; }
+  .hero h1 { font-size: 40px; line-height: 1.3; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { color: #c9c9c9; font-size: 18px; margin: 14px auto 0; max-width: 760px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; justify-content: center; }
+  .hero .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .shot { margin: 40px auto 0; max-width: 916px; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border);
+    box-shadow: 0 24px 70px rgba(157, 140, 255, 0.16); }
+  .shot figcaption { color: #6f6f6f; font-size: 13px; margin-top: 10px; text-align: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 10px;
+    font-weight: 600; font-size: 16px; border: 1px solid var(--accent); color: var(--accent);
+  }
+  .btn:hover { background: var(--accent-soft); }
+  .btn.primary { background: var(--accent); color: #120e24; }
+  .btn.primary:hover { filter: brightness(1.07); background: var(--accent); }
+
+  section { margin-top: 64px; }
+  section > h2 { font-size: 26px; margin-bottom: 8px; }
+  section > p.sub { color: var(--muted); margin-bottom: 24px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 22px 20px; }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p { color: #bdbdbd; font-size: 15px; }
+  .card .icon { font-size: 24px; margin-bottom: 8px; }
+
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .steps .card { position: relative; padding-top: 50px; }
+  .steps .card::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; top: 16px; left: 22px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #120e24; font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .faq details { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+  .faq details p { color: #bdbdbd; margin-top: 10px; font-size: 15px; }
+  .faq code { background: #222; border-radius: 4px; padding: 1px 6px; font-family: Consolas, "Cascadia Mono", monospace; font-size: 14px; }
+
+  .download {
+    background: linear-gradient(135deg, #17142a, #161616 60%); border: 1px solid #2f2a4a; border-radius: 18px;
+    padding: 36px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+  }
+  .download img { width: 88px; height: 88px; border-radius: 18px; }
+  .download .text { flex: 1; min-width: 240px; }
+  .download h2 { font-size: 24px; }
+  .download p { color: var(--muted); font-size: 15px; }
+  .note { color: #7d7d7d; font-size: 14px; margin-top: 24px; text-align: center; }
+
+  footer { border-top: 1px solid #1e1e1e; padding: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); text-decoration: underline; }
+
+  @media (max-width: 820px) {
+    .hero h1 { font-size: 30px; }
+    .grid, .steps { grid-template-columns: 1fr; }
+    header nav a { display: none; }
+  }
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x0mzw2pbc2");
+</script>
+<script src="/stats.js" data-site="huiying" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="logo.png" alt=""><span data-t="brand">回影</span></a>
+  <div class="spacer"></div>
+  <nav>
+    <a href="#features" data-t="navFeatures">功能</a>
+    <a href="#how" data-t="navHow">使用方法</a>
+    <a href="#security" data-t="navSecurity">安全</a>
+    <a href="#faq" data-t="navFaq">常见问题</a>
+    <a href="../">EchoShorts.Win</a>
+    <select id="lang" aria-label="Language">
+      <option value="zh">简体中文</option>
+      <option value="en">English</option>
+    </select>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 data-h="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="actions">
+      <a class="btn primary" href="huiying-setup.exe" data-t="downloadBtn" data-track="download" data-track-label="hero"></a>
+      <a class="btn" href="#how" data-t="howBtn"></a>
+    </div>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <figure class="shot">
+    <img id="screenshot" src="screenshot-zh.png" alt="" width="916" height="759">
+    <figcaption data-t="caption"></figcaption>
+  </figure>
+
+  <section id="features">
+    <h2 data-t="fTitle"></h2>
+    <p class="sub" data-t="fSub"></p>
+    <div class="grid">
+      <div class="card"><div class="icon">🎯</div><h3 data-t="f1t"></h3><p data-t="f1"></p></div>
+      <div class="card"><div class="icon">🖼️</div><h3 data-t="f2t"></h3><p data-t="f2"></p></div>
+      <div class="card"><div class="icon">🗂️</div><h3 data-t="f3t"></h3><p data-t="f3"></p></div>
+      <div class="card"><div class="icon">♻️</div><h3 data-t="f4t"></h3><p data-t="f4"></p></div>
+      <div class="card"><div class="icon">🔑</div><h3 data-t="f5t"></h3><p data-t="f5"></p></div>
+      <div class="card"><div class="icon">⚡</div><h3 data-t="f6t"></h3><p data-t="f6"></p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 data-t="hTitle"></h2>
+    <p class="sub" data-t="hSub"></p>
+    <div class="steps">
+      <div class="card"><h3 data-t="h1t"></h3><p data-t="h1p"></p></div>
+      <div class="card"><h3 data-t="h2t"></h3><p data-t="h2p"></p></div>
+      <div class="card"><h3 data-t="h3t"></h3><p data-t="h3p"></p></div>
+      <div class="card"><h3 data-t="h4t"></h3><p data-t="h4p"></p></div>
+    </div>
+  </section>
+
+  <section id="security">
+    <h2 data-t="sTitle"></h2>
+    <p class="sub" data-t="sSub"></p>
+    <div class="grid">
+      <div class="card"><div class="icon">🧱</div><h3 data-t="s1t"></h3><p data-t="s1"></p></div>
+      <div class="card"><div class="icon">💾</div><h3 data-t="s2t"></h3><p data-t="s2"></p></div>
+      <div class="card"><div class="icon">👤</div><h3 data-t="s3t"></h3><p data-t="s3"></p></div>
+      <div class="card"><div class="icon">🩺</div><h3 data-t="s4t"></h3><p data-t="s4"></p></div>
+      <div class="card"><div class="icon">✅</div><h3 data-t="s5t"></h3><p data-t="s5"></p></div>
+      <div class="card"><div class="icon">🔌</div><h3 data-t="s6t"></h3><p data-t="s6"></p></div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2 data-t="qTitle"></h2>
+    <details><summary data-t="q1"></summary><p data-h="a1"></p></details>
+    <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+    <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+    <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+    <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+    <details><summary data-t="q6"></summary><p data-t="a6"></p></details>
+    <details><summary data-t="q7"></summary><p data-t="a7"></p></details>
+  </section>
+
+  <section>
+    <div class="download">
+      <img src="logo.png" alt="">
+      <div class="text">
+        <h2 data-t="dTitle"></h2>
+        <p id="meta2"></p>
+      </div>
+      <a class="btn primary" href="huiying-setup.exe" data-t="downloadShort" data-track="download" data-track-label="bottom"></a>
+    </div>
+    <p class="note" data-t="legal"></p>
+  </section>
+</main>
+
+<footer>
+  <span data-t="feedback"></span><a data-track="cta_click" data-track-label="email" href="mailto:supports@echoshorts.win?subject=EchoShorts%20feedback">supports@echoshorts.win</a>
+  <div style="margin-top:6px"><a href="../">EchoShorts.Win</a> · © 2026</div>
+</footer>
+
+<script>
+(function () {
+  var S = {
+    zh: {
+      title: '回影 EchoShorts · 网页里正在播放的视频，一键存下来',
+      brand: '回影',
+      navFeatures: '功能', navHow: '使用方法', navSecurity: '安全', navFaq: '常见问题',
+      h1: '网页里正在播放的视频，<br><em>一键</em>存下来',
+      lead: '回影带着视频嗅探扩展打开你选的浏览器。你照常看视频，回影自动列出页面里的 MP4 和 M3U8 视频，配上缩略图、时长和清晰度，点「下载」就保存为 MP4。',
+      downloadBtn: '⬇ 免费下载 Windows 版',
+      howBtn: '怎么用',
+      meta: 'Windows 10 / 11 · 64 位 · 中文 / English · 安装后自动更新',
+      caption: '回影主界面：浏览器的每个标签页对应一个分页，视频带缩略图、时长和清晰度。示例视频：Big Buck Bunny（© Blender Foundation，CC BY 3.0）',
+      fTitle: '为什么用回影',
+      fSub: '不用找视频地址，不用开发者工具，看到哪个就下哪个。',
+      f1t: '自动识别 MP4 / M3U8',
+      f1: '视频一播放就出现在回影里。M3U8 自动解析清晰度（默认最高），下载后合并成一个 MP4 文件。',
+      f2t: '缩略图分清是哪一个',
+      f2: '同一页面有正片、预告、广告时，靠缩略图和时长分辨；点缩略图还能在回影里直接预览。',
+      f3t: '按标签页分组',
+      f3: '浏览器的每个标签页对应回影里的一个分页，切换标签页时回影跟着切换，关掉标签页分页也关掉。',
+      f4t: '断点续传',
+      f4: '断网会自动接着下；下载失败或退出回影后，再点下载也从中断的地方继续，不用从头来。',
+      f5t: '带上登录状态',
+      f5: '下载时带上浏览器实际发出的 Cookie 和来源信息，需要登录或有防盗链的网站也能下。遇到拒绝下载工具的网站，改由浏览器代为下载。',
+      f6t: '快速可靠',
+      f6: 'M3U8 分片并发下载，支持 AES-128 加密、fMP4 分片和独立音轨。也可以勾选「识别到新视频时自动下载」。',
+      hTitle: '使用方法',
+      hSub: '四步开始，之后看到视频就点下载。',
+      h1t: '下载安装', h1p: '运行安装包，不需要管理员权限，几秒装好。',
+      h2t: '打开浏览器', h2p: '选择 Edge 或 Chrome，点「打开浏览器」，回影会带着视频嗅探扩展打开它。',
+      h3t: '照常看视频', h3p: '在这个浏览器里打开网页、播放视频，视频会自动出现在回影里。',
+      h4t: '点下载', h4p: '按缩略图找到想要的视频，选好清晰度，点「下载」，保存到你选的文件夹。',
+      sTitle: '软件安全',
+      sSub: '下载的视频直接保存在你自己的电脑上。',
+      s1t: '与日常浏览器隔离',
+      s1: '回影打开的浏览器使用单独的配置目录，不读写你日常浏览器里的密码、Cookie 和历史记录。需要登录的网站在这个窗口里登录一次即可。',
+      s2t: '视频直接存到本地',
+      s2: '视频从网站下载后直接写进你选的文件夹，不经过我们的服务器。',
+      s3t: '无需注册账号',
+      s3: '回影没有账号体系，打开就能用。',
+      s4t: '只上报下载失败',
+      s4: '下载失败时会发送错误类型、视频格式和网站域名，帮助我们修复问题。不包含完整网址、Cookie、文件名或任何个人信息。',
+      s5t: '更新包会校验',
+      s5: '安装包只在本站发布。自动更新时会校验文件的 SHA-256，校验不通过就不安装。',
+      s6t: '扩展只和回影通信',
+      s6: '视频嗅探扩展只把识别结果发给本机的回影（带随机口令），不连接其他服务器。',
+      qTitle: '常见问题',
+      q1: '需要安装 FFmpeg 吗？',
+      a1: 'MP4 视频不需要。M3U8 视频合并为 MP4、M3U8 预览和部分缩略图需要 FFmpeg；没有时 M3U8 保存为 .ts 文件，大多数播放器也能直接播放。安装 FFmpeg：在命令提示符里运行 <code>winget install Gyan.FFmpeg</code>，然后重新打开回影。',
+      q2: '运行安装包时 Windows 提示“已保护你的电脑”怎么办？',
+      a2: '这是因为安装包暂未购买代码签名证书。点「更多信息」→「仍要运行」即可。安装包只从本站下载，软件更新时会校验文件的 SHA-256。',
+      q3: '支持哪些浏览器？',
+      a3: 'Microsoft Edge 和 Google Chrome，也可以选用 QQ浏览器。回影会用单独的配置打开它们，不影响你平时用的浏览器窗口。',
+      q4: '哪些视频下载不了？',
+      a4: '有 DRM 版权保护的视频（如各大视频平台的会员影片）、DASH 格式，以及音视频分开传输的网站（如 B 站、YouTube）。',
+      q5: '下载到一半断了怎么办？',
+      a5: '再点一次「下载」就会接着下。已下载的部分保存在下载文件夹里，退出回影、重启电脑后也能继续。只有点「取消」才会删掉。',
+      q6: '怎么更新？',
+      a6: '回影每天会自动检查一次新版本，有更新时询问你，同意后自动下载安装并重新打开；也可以点窗口右上角的「检查更新」。设置在更新后都会保留。',
+      q7: '列表里视频太多怎么办？',
+      a7: '点「清空列表」清掉当前分页的视频（正在下载的保留）。刷新网页后，回影会重新识别这个页面的视频。',
+      dTitle: '下载回影',
+      downloadShort: '⬇ 免费下载',
+      meta2: '适用于 Windows 10 / 11（64 位）。免费使用。',
+      legal: '请只下载你有权保存的视频，并遵守网站的使用条款和当地的版权法律。',
+      feedback: '意见反馈：',
+      latest: '最新版本 ', published: ' 发布', size: '约 {0} MB', version: '版本 ',
+    },
+    en: {
+      title: 'EchoShorts · Save the videos you are watching, in one click',
+      brand: 'EchoShorts',
+      navFeatures: 'Features', navHow: 'How it works', navSecurity: 'Security', navFaq: 'FAQ',
+      h1: 'Save the video you are watching,<br><em>in one click</em>',
+      lead: 'EchoShorts opens the browser you choose with a video sniffer extension. Watch videos as usual — EchoShorts lists the MP4 and M3U8 videos on each page with thumbnails, duration and quality. Click Download to save them as MP4.',
+      downloadBtn: '⬇ Free download for Windows',
+      howBtn: 'How it works',
+      meta: 'Windows 10 / 11 · 64-bit · English / 中文 · Updates automatically',
+      caption: 'Each browser tab gets its own tab in EchoShorts, and every video shows a thumbnail, duration and quality. Sample video: Big Buck Bunny (© Blender Foundation, CC BY 3.0).',
+      fTitle: 'Why EchoShorts',
+      fSub: 'No digging for video addresses, no developer tools — download what you see.',
+      f1t: 'Finds MP4 and M3U8',
+      f1: 'Videos appear as soon as they play. M3U8 qualities are detected (highest by default), and the download is merged into a single MP4.',
+      f2t: 'Thumbnails tell them apart',
+      f2: 'When a page has the main video, trailers and ads, thumbnails and durations show which is which. Click a thumbnail to preview it right inside EchoShorts.',
+      f3t: 'Grouped by browser tab',
+      f3: 'Each browser tab gets its own tab in EchoShorts. Switch tabs in the browser and EchoShorts follows; close one and its tab closes too.',
+      f4t: 'Resumable downloads',
+      f4: 'Dropped connections resume automatically. If a download fails or you quit, click Download again and it continues where it stopped.',
+      f5t: 'Works with logins',
+      f5: 'Downloads carry the cookies and referrer the browser actually sent, so sign-in and hotlink-protected sites work. Sites that block download tools are fetched through the browser instead.',
+      f6t: 'Fast and reliable',
+      f6: 'M3U8 segments download in parallel, with AES-128 encryption, fMP4 segments and separate audio tracks supported. You can also download new videos automatically.',
+      hTitle: 'How it works',
+      hSub: 'Four steps, then just click Download when you see a video.',
+      h1t: 'Install', h1p: 'Run the installer. No administrator rights needed; it takes seconds.',
+      h2t: 'Open a browser', h2p: 'Pick Edge or Chrome and click "Open browser". EchoShorts opens it with the video sniffer extension.',
+      h3t: 'Watch as usual', h3p: 'Open pages and play videos in that browser. They show up in EchoShorts automatically.',
+      h4t: 'Download', h4p: 'Find the video by its thumbnail, choose a quality and click Download. It is saved to the folder you chose.',
+      sTitle: 'Security',
+      sSub: 'Downloaded videos are saved straight to your own computer.',
+      s1t: 'Separate from your browser',
+      s1: 'The browser EchoShorts opens uses its own profile and never touches the passwords, cookies or history of your everyday browser. Sign in to sites in that window once if needed.',
+      s2t: 'Saved locally',
+      s2: 'Videos go straight from the website to the folder you chose. They never pass through our servers.',
+      s3t: 'No account',
+      s3: 'EchoShorts has no accounts. Install it and start using it.',
+      s4t: 'Only failed downloads are reported',
+      s4: 'When a download fails, EchoShorts sends the error type, video format and site domain so we can fix it. No full addresses, cookies, file names or personal information.',
+      s5t: 'Verified updates',
+      s5: 'Installers are published only on this site. Automatic updates check the SHA-256 checksum and refuse to install if it does not match.',
+      s6t: 'The extension talks only to EchoShorts',
+      s6: 'The sniffer extension sends what it finds only to EchoShorts on your own computer (with a random token) and connects to no other server.',
+      qTitle: 'FAQ',
+      q1: 'Do I need FFmpeg?',
+      a1: 'Not for MP4 videos. FFmpeg is needed to merge M3U8 videos into MP4, for M3U8 previews and for some thumbnails. Without it, M3U8 videos are saved as .ts files, which most players can play. To install it, run <code>winget install Gyan.FFmpeg</code> in a command prompt and reopen EchoShorts.',
+      q2: 'Windows says "Windows protected your PC". What should I do?',
+      a2: 'The installer is not code-signed yet. Click "More info" → "Run anyway". Installers are published only on this site, and updates are verified with SHA-256.',
+      q3: 'Which browsers are supported?',
+      a3: 'Microsoft Edge and Google Chrome (QQ Browser can be used as well). EchoShorts opens them with a separate profile, so your everyday browser windows are not affected.',
+      q4: 'Which videos cannot be downloaded?',
+      a4: 'DRM-protected videos (such as premium content on major streaming services), DASH streams, and sites that deliver audio and video separately (such as YouTube and Bilibili).',
+      q5: 'A download stopped halfway. Now what?',
+      a5: 'Click Download again and it resumes. The partial download is kept in your download folder, even across restarts. Only Cancel deletes it.',
+      q6: 'How do updates work?',
+      a6: 'EchoShorts checks for a new version once a day and asks before updating; it then downloads, installs and reopens itself. You can also click "Check for updates" at the top right. Your settings are kept.',
+      q7: 'The list is getting long.',
+      a7: 'Click "Clear list" to clear the current tab (downloads in progress stay). Reload the page and EchoShorts detects its videos again.',
+      dTitle: 'Download EchoShorts',
+      downloadShort: '⬇ Free download',
+      meta2: 'For Windows 10 / 11 (64-bit). Free to use.',
+      legal: 'Only download videos you have the right to save, and follow each site\'s terms and your local copyright laws.',
+      feedback: 'Feedback: ',
+      latest: 'Latest version ', published: '', size: '{0} MB', version: 'Version ',
+    },
+  };
+
+  var info = null;
+  function detect() {
+    var m = location.search.match(/[?&]lang=([\w-]+)/);
+    if (m) return m[1].toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+    try { var saved = localStorage.getItem('es-hub-lang'); if (S[saved]) return saved; } catch (e) {}
+    return (navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  var cur = detect();
+
+  function meta() {
+    var s = S[cur];
+    if (!info) {
+      document.getElementById('meta').textContent = s.meta;
+      document.getElementById('meta2').textContent = s.meta2;
+      return;
+    }
+    var size = info.size ? s.size.replace('{0}', (info.size / 1048576).toFixed(1)) : '';
+    var date = info.published ? (cur === 'zh' ? info.published + s.published : 'released ' + info.published) : '';
+    document.getElementById('meta').textContent = [s.latest + info.version, size, date].filter(Boolean).join(' · ') + ' · ' + s.meta;
+    document.getElementById('meta2').textContent = s.version + info.version + (size ? ' · ' + size : '') + '. ' + s.meta2;
+  }
+
+  function render() {
+    var s = S[cur];
+    document.documentElement.lang = cur === 'zh' ? 'zh-CN' : 'en';
+    document.title = s.title;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = s[el.getAttribute('data-t')]; });
+    // data-h 的文字是本页自己写的（含 <br>、<em>、<code>），按 HTML 插入。
+    document.querySelectorAll('[data-h]').forEach(function (el) { el.innerHTML = s[el.getAttribute('data-h')]; });
+    var shot = document.getElementById('screenshot');
+    shot.src = cur === 'zh' ? 'screenshot-zh.png' : 'screenshot-en.png';
+    shot.alt = s.caption;
+    document.getElementById('lang').value = cur;
+    meta();
+  }
+
+  document.getElementById('lang').addEventListener('change', function () {
+    cur = this.value;
+    try { localStorage.setItem('es-hub-lang', cur); } catch (e) {}
+    render();
+  });
+  render();
+
+  // 从 update.json 读取最新版本号、大小和发布日期，显示在下载按钮旁。
+  fetch('update.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (data) { info = data; meta(); }).catch(function () {});
+})();
+</script>
+<script>
+// Clarity 自定义事件：统计「下载回影」按钮的点击次数（统计脚本加载失败时不影响下载）。
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href$="huiying-setup.exe"]');
+  if (!a) return;
+  try { window.clarity && window.clarity('event', 'huiying_download'); } catch (err) {}
+}, true);
+</script>
+</body>
+</html>
