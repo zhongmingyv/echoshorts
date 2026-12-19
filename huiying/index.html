@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>回影 EchoShorts · 网页里正在播放的视频，一键存下来</title>
-<meta name="description" content="回影 EchoShorts：带着视频嗅探扩展打开浏览器，自动识别网页里的 MP4 和 M3U8 视频，按标签页分组、显示缩略图，一键下载为 MP4，支持断点续传。免费 Windows 软件。">
+<meta name="description" content="回影 EchoShorts：带着视频嗅探扩展打开浏览器，自动识别网页里的 MP4 和 M3U8 视频，也支持 YouTube 和哔哩哔哩，按标签页分组、显示缩略图，一键下载为 MP4，支持断点续传。免费 Windows 软件。">
 <link rel="icon" href="favicon.ico">
 <style>
   :root {
@@ -151,7 +151,7 @@
       <div class="card"><div class="icon">🗂️</div><h3 data-t="f3t"></h3><p data-t="f3"></p></div>
       <div class="card"><div class="icon">♻️</div><h3 data-t="f4t"></h3><p data-t="f4"></p></div>
       <div class="card"><div class="icon">🔑</div><h3 data-t="f5t"></h3><p data-t="f5"></p></div>
-      <div class="card"><div class="icon">⚡</div><h3 data-t="f6t"></h3><p data-t="f6"></p></div>
+      <div class="card"><div class="icon">▶️</div><h3 data-t="f6t"></h3><p data-t="f6"></p></div>
     </div>
   </section>
 
@@ -216,7 +216,7 @@
       brand: '回影',
       navFeatures: '功能', navHow: '使用方法', navSecurity: '安全', navFaq: '常见问题',
       h1: '网页里正在播放的视频，<br><em>一键</em>存下来',
-      lead: '回影带着视频嗅探扩展打开你选的浏览器。你照常看视频，回影自动列出页面里的 MP4 和 M3U8 视频，配上缩略图、时长和清晰度，点「下载」就保存为 MP4。',
+      lead: '回影带着视频嗅探扩展打开你选的浏览器。你照常看视频，回影自动列出页面里的 MP4 和 M3U8 视频（YouTube、哔哩哔哩也可以），配上缩略图、时长和清晰度，点「下载」就保存为 MP4。',
       downloadBtn: '⬇ 免费下载 Windows 版',
       howBtn: '怎么用',
       meta: 'Windows 10 / 11 · 64 位 · 中文 / English · 安装后自动更新',
@@ -224,7 +224,7 @@
       fTitle: '为什么用回影',
       fSub: '不用找视频地址，不用开发者工具，看到哪个就下哪个。',
       f1t: '自动识别 MP4 / M3U8',
-      f1: '视频一播放就出现在回影里。M3U8 自动解析清晰度（默认最高），下载后合并成一个 MP4 文件。',
+      f1: '视频一播放就出现在回影里。M3U8 自动解析清晰度（默认最高），分片并发下载，支持 AES-128 加密和独立音轨，下载后合并成一个 MP4 文件。',
       f2t: '缩略图分清是哪一个',
       f2: '同一页面有正片、预告、广告时，靠缩略图和时长分辨；点缩略图还能在回影里直接预览。',
       f3t: '按标签页分组',
@@ -233,8 +233,8 @@
       f4: '断网会自动接着下；下载失败或退出回影后，再点下载也从中断的地方继续，不用从头来。',
       f5t: '带上登录状态',
       f5: '下载时带上浏览器实际发出的 Cookie 和来源信息，需要登录或有防盗链的网站也能下。遇到拒绝下载工具的网站，改由浏览器代为下载。',
-      f6t: '快速可靠',
-      f6: 'M3U8 分片并发下载，支持 AES-128 加密、fMP4 分片和独立音轨。也可以勾选「识别到新视频时自动下载」。',
+      f6t: '也能下 YouTube、B 站',
+      f6: '打开 YouTube 或哔哩哔哩的视频页就会列出，可选 4K、1080p 等清晰度并显示大致大小，画面和声音自动合并成 MP4。需要的工具回影会自动准备和更新。',
       hTitle: '使用方法',
       hSub: '四步开始，之后看到视频就点下载。',
       h1t: '下载安装', h1p: '运行安装包，不需要管理员权限，几秒装好。',
@@ -252,18 +252,18 @@
       s4t: '只上报下载失败',
       s4: '下载失败时会发送错误类型、视频格式和网站域名，帮助我们修复问题。不包含完整网址、Cookie、文件名或任何个人信息。',
       s5t: '更新包会校验',
-      s5: '安装包只在本站发布。自动更新时会校验文件的 SHA-256，校验不通过就不安装。',
+      s5: '安装包只在本站发布。自动更新时会校验文件的 SHA-256，校验不通过就不安装。用到的 yt-dlp 和 FFmpeg 从它们在 GitHub 上的官方发布页下载，同样校验后才使用。',
       s6t: '扩展只和回影通信',
-      s6: '视频嗅探扩展只把识别结果发给本机的回影（带随机口令），不连接其他服务器。',
+      s6: '视频嗅探扩展只把识别结果发给本机的回影（带随机口令），不连接其他服务器。下载 YouTube、B 站视频时，回影浏览器里这两个网站的登录信息只在本机交给下载工具使用，用完即删。',
       qTitle: '常见问题',
-      q1: '需要安装 FFmpeg 吗？',
-      a1: 'MP4 视频不需要。M3U8 视频合并为 MP4、M3U8 预览和部分缩略图需要 FFmpeg；没有时 M3U8 保存为 .ts 文件，大多数播放器也能直接播放。安装 FFmpeg：在命令提示符里运行 <code>winget install Gyan.FFmpeg</code>，然后重新打开回影。',
+      q1: '需要自己安装 FFmpeg、Python 之类的工具吗？',
+      a1: '不需要。合并 M3U8、YouTube 和 B 站视频需要 FFmpeg，回影在第一次用到时会自动下载（约 30 MB，只下载一次），进度显示在视频下方。电脑上已经装了 FFmpeg 时直接用已有的。',
       q2: '运行安装包时 Windows 提示“已保护你的电脑”怎么办？',
       a2: '这是因为安装包暂未购买代码签名证书。点「更多信息」→「仍要运行」即可。安装包只从本站下载，软件更新时会校验文件的 SHA-256。',
       q3: '支持哪些浏览器？',
       a3: 'Microsoft Edge 和 Google Chrome，也可以选用 QQ浏览器。回影会用单独的配置打开它们，不影响你平时用的浏览器窗口。',
       q4: '哪些视频下载不了？',
-      a4: '有 DRM 版权保护的视频（如各大视频平台的会员影片）、DASH 格式，以及音视频分开传输的网站（如 B 站、YouTube）。',
+      a4: '有 DRM 版权保护的视频（如各大视频平台的付费影片）、需要会员才能看的视频，以及除 YouTube、哔哩哔哩以外采用音视频分开传输（DASH）的网站。YouTube 要求“登录确认不是机器人”时，在回影打开的浏览器里登录一次 YouTube 再下载即可。',
       q5: '下载到一半断了怎么办？',
       a5: '再点一次「下载」就会接着下。已下载的部分保存在下载文件夹里，退出回影、重启电脑后也能继续。只有点「取消」才会删掉。',
       q6: '怎么更新？',
@@ -282,7 +282,7 @@
       brand: 'EchoShorts',
       navFeatures: 'Features', navHow: 'How it works', navSecurity: 'Security', navFaq: 'FAQ',
       h1: 'Save the video you are watching,<br><em>in one click</em>',
-      lead: 'EchoShorts opens the browser you choose with a video sniffer extension. Watch videos as usual — EchoShorts lists the MP4 and M3U8 videos on each page with thumbnails, duration and quality. Click Download to save them as MP4.',
+      lead: 'EchoShorts opens the browser you choose with a video sniffer extension. Watch videos as usual — EchoShorts lists the MP4 and M3U8 videos on each page (YouTube and Bilibili too) with thumbnails, duration and quality. Click Download to save them as MP4.',
       downloadBtn: '⬇ Free download for Windows',
       howBtn: 'How it works',
       meta: 'Windows 10 / 11 · 64-bit · English / 中文 · Updates automatically',
@@ -290,7 +290,7 @@
       fTitle: 'Why EchoShorts',
       fSub: 'No digging for video addresses, no developer tools — download what you see.',
       f1t: 'Finds MP4 and M3U8',
-      f1: 'Videos appear as soon as they play. M3U8 qualities are detected (highest by default), and the download is merged into a single MP4.',
+      f1: 'Videos appear as soon as they play. M3U8 qualities are detected (highest by default), segments download in parallel with AES-128 and separate audio supported, and the result is a single MP4.',
       f2t: 'Thumbnails tell them apart',
       f2: 'When a page has the main video, trailers and ads, thumbnails and durations show which is which. Click a thumbnail to preview it right inside EchoShorts.',
       f3t: 'Grouped by browser tab',
@@ -299,8 +299,8 @@
       f4: 'Dropped connections resume automatically. If a download fails or you quit, click Download again and it continues where it stopped.',
       f5t: 'Works with logins',
       f5: 'Downloads carry the cookies and referrer the browser actually sent, so sign-in and hotlink-protected sites work. Sites that block download tools are fetched through the browser instead.',
-      f6t: 'Fast and reliable',
-      f6: 'M3U8 segments download in parallel, with AES-128 encryption, fMP4 segments and separate audio tracks supported. You can also download new videos automatically.',
+      f6t: 'YouTube and Bilibili too',
+      f6: 'Open a YouTube or Bilibili video page and it is listed, with 4K, 1080p and other qualities and their approximate sizes. Video and audio are merged into an MP4. EchoShorts sets up and updates the tools it needs by itself.',
       hTitle: 'How it works',
       hSub: 'Four steps, then just click Download when you see a video.',
       h1t: 'Install', h1p: 'Run the installer. No administrator rights needed; it takes seconds.',
@@ -318,18 +318,18 @@
       s4t: 'Only failed downloads are reported',
       s4: 'When a download fails, EchoShorts sends the error type, video format and site domain so we can fix it. No full addresses, cookies, file names or personal information.',
       s5t: 'Verified updates',
-      s5: 'Installers are published only on this site. Automatic updates check the SHA-256 checksum and refuse to install if it does not match.',
+      s5: 'Installers are published only on this site. Automatic updates check the SHA-256 checksum and refuse to install if it does not match. The yt-dlp and FFmpeg tools come from their official GitHub releases and are verified too.',
       s6t: 'The extension talks only to EchoShorts',
-      s6: 'The sniffer extension sends what it finds only to EchoShorts on your own computer (with a random token) and connects to no other server.',
+      s6: 'The sniffer extension sends what it finds only to EchoShorts on your own computer (with a random token) and connects to no other server. For YouTube and Bilibili, your sign-in for those sites in the EchoShorts browser is handed to the download tool locally and deleted afterwards.',
       qTitle: 'FAQ',
-      q1: 'Do I need FFmpeg?',
-      a1: 'Not for MP4 videos. FFmpeg is needed to merge M3U8 videos into MP4, for M3U8 previews and for some thumbnails. Without it, M3U8 videos are saved as .ts files, which most players can play. To install it, run <code>winget install Gyan.FFmpeg</code> in a command prompt and reopen EchoShorts.',
+      q1: 'Do I need to install FFmpeg, Python or other tools?',
+      a1: 'No. Merging M3U8, YouTube and Bilibili videos needs FFmpeg, and EchoShorts downloads it automatically the first time it is needed (about 30 MB, once). If FFmpeg is already installed, it is used instead.',
       q2: 'Windows says "Windows protected your PC". What should I do?',
       a2: 'The installer is not code-signed yet. Click "More info" → "Run anyway". Installers are published only on this site, and updates are verified with SHA-256.',
       q3: 'Which browsers are supported?',
       a3: 'Microsoft Edge and Google Chrome (QQ Browser can be used as well). EchoShorts opens them with a separate profile, so your everyday browser windows are not affected.',
       q4: 'Which videos cannot be downloaded?',
-      a4: 'DRM-protected videos (such as premium content on major streaming services), DASH streams, and sites that deliver audio and video separately (such as YouTube and Bilibili).',
+      a4: 'DRM-protected videos (such as paid content on major streaming services), members-only videos, and sites other than YouTube and Bilibili that deliver audio and video separately (DASH). If YouTube asks you to sign in to confirm you are not a bot, sign in once in the browser EchoShorts opened and try again.',
       q5: 'A download stopped halfway. Now what?',
       a5: 'Click Download again and it resumes. The partial download is kept in your download folder, even across restarts. Only Cancel deletes it.',
       q6: 'How do updates work?',
