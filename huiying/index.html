@@ -131,7 +131,7 @@
     <h1 data-h="h1"></h1>
     <p class="lead" data-t="lead"></p>
     <div class="actions">
-      <a class="btn primary" href="huiying-setup.exe" data-t="downloadBtn" data-track="download" data-track-label="hero"></a>
+      <a class="btn primary" href="huiying-setup.exe" download data-installer data-t="downloadBtn" data-track="download" data-track-label="hero"></a>
       <a class="btn" href="#how" data-t="howBtn"></a>
     </div>
     <div class="meta" id="meta"></div>
@@ -197,7 +197,7 @@
         <h2 data-t="dTitle"></h2>
         <p id="meta2"></p>
       </div>
-      <a class="btn primary" href="huiying-setup.exe" data-t="downloadShort" data-track="download" data-track-label="bottom"></a>
+      <a class="btn primary" href="huiying-setup.exe" download data-installer data-t="downloadShort" data-track="download" data-track-label="bottom"></a>
     </div>
     <p class="note" data-t="legal"></p>
   </section>
@@ -390,13 +390,19 @@
 
   // 从 update.json 读取最新版本号、大小和发布日期，显示在下载按钮旁。
   fetch('update.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
-    .then(function (data) { info = data; meta(); }).catch(function () {});
+    .then(function (data) {
+      info = data; meta();
+      // 下载按钮直接指向本版本的安装包（如 huiying-setup-1.0.1.exe），避免缓存里还是旧版的固定名称文件。
+      var file = String(data.url || '').split('/').pop();
+      if (/^huiying-setup-[\d.]+\.exe$/.test(file))
+        document.querySelectorAll('a[data-installer]').forEach(function (a) { a.setAttribute('href', file); });
+    }).catch(function () {});
 })();
 </script>
 <script>
 // Clarity 自定义事件：统计「下载回影」按钮的点击次数（统计脚本加载失败时不影响下载）。
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href$="huiying-setup.exe"]');
+  var a = e.target.closest && e.target.closest('a[data-installer]');
   if (!a) return;
   try { window.clarity && window.clarity('event', 'huiying_download'); } catch (err) {}
 }, true);
