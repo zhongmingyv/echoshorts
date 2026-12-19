@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.3",
-    "url":  "https://echoshorts.win/guicang/guicang-setup-1.0.3.exe",
-    "sha256":  "08dfea608b3eeea33607460a08ef60ac58c151321fe509ee33c5898af908ec10",
-    "size":  23812377,
-    "notes":  "新增 QQ空间和微博：可保存指定账号的公开内容、我的收藏和我发布的说说、日志、微博、头条文章和图片。",
+    "version":  "1.0.4",
+    "url":  "https://echoshorts.win/guicang/guicang-setup-1.0.4.exe",
+    "sha256":  "ce5fde80c053c2a60d724f1018f7811071864be1a32bd79958fded642024e264",
+    "size":  24286028,
+    "notes":  "新增绑定 Bot：ClawBot。在手机微信里转发文字、图片、语音、视频、文件、聊天记录和链接给 ClawBot，自动保存到笔记库；小红书、抖音、B站、公众号等链接会自动抓取全文和视频。平台按钮加上网站 logo。修复 B站视频页识别和视频下载。",
     "published":  "2026-12-19"
 }
