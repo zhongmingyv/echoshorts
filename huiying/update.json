@@ -1,9 +1,9 @@
 {
-    "version":  "1.0.2",
-    "url":  "https://echoshorts.win/huiying/huiying-setup-1.0.2.exe",
-    "sha256":  "d1546890e92f4b14c966ad7726fdd9c2fbd00a87c948562d526d663ae8343c5f",
-    "size":  46939659,
-    "notes":  "支持下载 YouTube 和哔哩哔哩的视频：打开视频页即可列出，可选清晰度，自动合并成 MP4；需要的 yt-dlp、FFmpeg 会自动准备并每天更新，不用另外安装。",
-    "notes_en":  "YouTube and Bilibili videos can now be downloaded: open a video page, pick a quality, and it is merged into an MP4. The yt-dlp and FFmpeg tools are set up and updated automatically.",
+    "version":  "1.0.3",
+    "url":  "https://echoshorts.win/huiying/huiying-setup-1.0.3.exe",
+    "sha256":  "dcc38eb8841b23527c6961508d7d451c9a1bf5869ff320f8403e40f9c0f0d704",
+    "size":  46943758,
+    "notes":  "修复：哔哩哔哩英文版页面（/en/video/…）以及稍后再看、播放列表里的视频识别不到的问题。",
+    "notes_en":  "Fixed: Bilibili videos on English pages (/en/video/…), Watch Later and playlists were not detected.",
     "published":  "2026-12-19"
 }
