@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.2",
-    "url":  "https://echoshorts.win/guicang/guicang-setup-1.0.2.exe",
-    "sha256":  "64a53094f96b7b5297d205d5ef6c008d47496ce61e0f115fe3b753667870ded0",
-    "size":  23800310,
-    "notes":  "修复 Firefox 启动时「浏览器启动工具已退出」；每次启动都检查更新，发现新版本后窗口底部一直显示更新入口；启动工具出错时显示原因并记录到 state\\worker.log。",
-    "published":  "2026-12-05"
+    "version":  "1.0.3",
+    "url":  "https://echoshorts.win/guicang/guicang-setup-1.0.3.exe",
+    "sha256":  "08dfea608b3eeea33607460a08ef60ac58c151321fe509ee33c5898af908ec10",
+    "size":  23812377,
+    "notes":  "新增 QQ空间和微博：可保存指定账号的公开内容、我的收藏和我发布的说说、日志、微博、头条文章和图片。",
+    "published":  "2026-12-19"
 }
