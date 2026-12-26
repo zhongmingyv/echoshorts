@@ -85,13 +85,6 @@
     display: flex; align-items: center; justify-content: center;
   }
 
-  pre.sample {
-    background: #121212; border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
-    color: #cfcfcf; font-size: 14px; line-height: 1.7; overflow-x: auto;
-    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei", monospace;
-  }
-  pre.sample .k { color: var(--accent); }
-  pre.sample .c { color: #7d7d7d; }
 
   .faq details { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; margin-bottom: 12px; }
   .faq summary { cursor: pointer; font-weight: 600; font-size: 16px; }
@@ -214,28 +207,6 @@
       <div class="card"><h3>打开平台并登录</h3><p>点平台按钮，在弹出的浏览器窗口里登录该平台。</p></div>
       <div class="card"><h3>同步收藏</h3><p>点「同步收藏」，内容就会一篇篇出现在笔记库里。</p></div>
     </div>
-  </section>
-
-  <section id="sample">
-    <h2>保存下来是什么样</h2>
-    <p class="sub">笔记库里按来源分文件夹，每条收藏一篇笔记，附件放在旁边。</p>
-<pre class="sample"><span class="c">笔记库/</span>
-├─ 小红书/
-│  ├─ 收藏/  <span class="k">周末露营装备清单 - 6b0cda8a….md</span>
-│  └─ 附件/  01.webp  02.webp  03.mp4
-├─ 有道云笔记/
-│  └─ 收藏/工作/项目A/  <span class="k">CMS日志说明 - yd-web….md</span>
-├─ 知乎/  语雀/  哔哩哔哩/  …
-└─ 浏览器书签/  <span class="k">Edge 书签.md</span>
-
-<span class="c">---</span>
-<span class="k">title:</span> "周末露营装备清单"
-<span class="k">source:</span> "https://www.xiaohongshu.com/explore/…"
-<span class="k">author:</span> "…"
-<span class="k">tags:</span> [小红书, 收藏]
-<span class="c">---</span>
-正文……
-![](../附件/6b0cda8a…/01.webp)</pre>
   </section>
 
   <section id="security">
