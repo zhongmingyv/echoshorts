@@ -130,7 +130,6 @@
     <a href="#platforms">平台</a>
     <a href="#bots">Bot</a>
     <a href="#how">使用方法</a>
-    <a href="#security">安全</a>
     <a href="#faq">常见问题</a>
     <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener" data-track="cta_click" data-track-label="github_nav">GitHub</a>
     <a href="../">EchoShorts.Win</a>
@@ -155,9 +154,9 @@
     <h2>为什么用归仓</h2>
     <p class="sub">收藏只是“存了个链接”，归仓帮你把内容真正存下来。</p>
     <div class="grid">
-      <div class="card"><div class="icon">📥</div><h3>收藏一键存到本地</h3><p>登录平台点「同步收藏」，正文连同图片、视频、附件一起下载；语雀、有道等按原目录保存。已存的不重复，没下完的下次补齐，也能定时检查新收藏。</p></div>
-      <div class="card"><div class="icon">📱</div><h3>手机转发就能存</h3><p>把链接、图片、视频、文件转发给你自己的机器人，自动归档到笔记库；私聊发「查 关键词」就能搜笔记，图片里的文字也能识别后搜索。</p></div>
-      <div class="card"><div class="icon">🔒</div><h3>本地、免费、开源</h3><p>每条收藏一篇标准 Markdown，Obsidian、VS Code 直接打开。数据只在你的电脑上，不用注册；代码在 <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">GitHub</a> 开源（GPL-3.0）。</p></div>
+      <div class="card"><div class="icon">📥</div><h3>收藏转发就能存</h3><p>登录平台点「同步收藏」，正文连同图片、视频、附件一起存下来；手机上看到好内容，转发给自己的微信、飞书、钉钉、QQ 或企业微信机器人，也会自动存进笔记库。</p></div>
+      <div class="card"><div class="icon">📱</div><h3>手机随时能去查</h3><p>在手机上私聊机器人发「查 关键词」，就能搜索电脑笔记库里的内容，回复数字查看；图片里的文字识别后也能搜到。</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>本地、安全、开源免费</h3><p>每条收藏一篇标准 Markdown，Obsidian、VS Code 直接打开。数据只在你的电脑上，不用注册，更新有签名校验；代码在 <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">GitHub</a> 开源，免费使用。</p></div>
     </div>
   </section>
 
@@ -209,21 +208,9 @@
     </div>
   </section>
 
-  <section id="security">
-    <h2>软件安全</h2>
-    <p class="sub">归仓不上传你的任何数据。下载的内容直接保存在你自己的电脑上。代码全部开源，可以自己检查。</p>
-    <div class="grid">
-      <div class="card"><div class="icon">🚫</div><h3>任何数据都不上传</h3><p>收藏内容、图片视频、账号信息和同步记录都不会发到我们的服务器，我们也没有收集这些数据的后台。用机器人归档时，消息只在你自己绑定的平台和你的电脑之间传递。</p></div>
-      <div class="card"><div class="icon">💾</div><h3>下载后直接存到本地</h3><p>内容从平台下载后直接写进你选的本地文件夹，不经过中转服务器。文件归你所有，删掉文件夹就彻底删掉了。</p></div>
-      <div class="card"><div class="icon">👤</div><h3>无需注册账号</h3><p>归仓本身没有账号体系。平台登录在独立的浏览器窗口里完成，账号密码直接提交给平台，归仓不保存也不读取。</p></div>
-      <div class="card"><div class="icon">🧱</div><h3>与日常浏览器隔离</h3><p>使用单独的浏览器配置目录，不读写你平时浏览器里的密码、Cookie 和历史记录（书签功能只读取书签文件）。</p></div>
-      <div class="card"><div class="icon">✅</div><h3>更新经过签名校验</h3><p>安装包由 GitHub 公开构建，在本站和 GitHub 发布。升级信息带有数字签名，自动更新时先验证签名，再校验安装包的 SHA-256，任一不通过就不安装。</p></div>
-      <div class="card"><div class="icon">🔌</div><h3>只连接必要的地址</h3><p>同步时只访问你登录的平台本身，机器人只连你绑定的平台；与本站的唯一通信是检查新版本，不附带任何个人数据。</p></div>
-    </div>
-  </section>
-
   <section id="faq" class="faq">
     <h2>常见问题</h2>
+    <details><summary>归仓安全吗？</summary><p>安全。归仓不上传你的任何数据：收藏内容、图片视频、账号信息和同步记录都不会发到我们的服务器，我们也没有收集这些数据的后台。内容从平台下载后直接写进你选的本地文件夹，删掉文件夹就彻底删掉了。</p><p>归仓没有账号体系，平台登录在独立的浏览器窗口里完成，账号密码直接提交给平台；它使用单独的浏览器配置，不读写你日常浏览器里的密码、Cookie 和历史记录。用机器人归档时，消息只在你自己绑定的平台和你的电脑之间传递，只接受你本人的私聊。</p><p>与本站的唯一通信是检查新版本，不附带个人数据。升级信息带数字签名，安装包还要校验 SHA-256，任一不通过就不安装。全部代码在 <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">GitHub</a> 公开，安装包由 GitHub Actions 公开构建，可以自己检查。</p></details>
     <details><summary>需要先安装 Obsidian 吗？</summary><p>不需要。笔记库就是一个普通文件夹，里面是标准 Markdown 文件。软件里可以选择用 Obsidian、VS Code 或文件资源管理器打开；没装的话会带你去下载页。</p></details>
     <details><summary>运行安装包时 Windows 提示“已保护你的电脑”怎么办？</summary><p>这是因为安装包暂未购买代码签名证书。点「更多信息」→「仍要运行」即可。安装包只从本站下载，软件更新时会校验文件的 SHA-256。</p></details>
     <details><summary>Mac 上第一次打开提示“无法验证开发者”怎么办？</summary><p>Mac 版暂未做 Apple 公证。打开一次后，到「系统设置 → 隐私与安全性」，在下方点「仍要打开」即可，之后的自动更新不需要再操作。目前只支持 Apple 芯片（M1 及以后）的 Mac，系统需 macOS 13 或更新。</p></details>
