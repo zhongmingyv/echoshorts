@@ -68,6 +68,13 @@
     padding: 6px 16px; font-size: 15px;
   }
   .platforms span small { color: var(--muted); margin-left: 6px; }
+  .platforms span { display: inline-flex; align-items: center; gap: 8px; }
+  .platforms span img { width: 20px; height: 20px; border-radius: 5px; object-fit: contain; }
+  .bots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .bot { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px 14px; text-align: center; }
+  .bot img { width: 48px; height: 48px; border-radius: 12px; object-fit: contain; }
+  .bot h3 { font-size: 16px; margin-top: 10px; }
+  .bot p { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.6; }
 
   .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
   .steps .card { position: relative; padding-top: 50px; }
@@ -108,6 +115,7 @@
     .hero .art img { width: 140px; height: 140px; border-radius: 28px; }
     .hero h1 { font-size: 30px; }
     .grid, .steps { grid-template-columns: 1fr; }
+    .bots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     header nav { display: none; }
   }
 </style>
@@ -126,6 +134,8 @@
   <div class="spacer"></div>
   <nav>
     <a href="#features">功能</a>
+    <a href="#platforms">平台</a>
+    <a href="#bots">Bot</a>
     <a href="#how">使用方法</a>
     <a href="#security">安全</a>
     <a href="#faq">常见问题</a>
@@ -154,15 +164,9 @@
     <h2>为什么用归仓</h2>
     <p class="sub">收藏只是“存了个链接”，归仓帮你把内容真正存下来。</p>
     <div class="grid">
-      <div class="card"><div class="icon">📥</div><h3>一键同步收藏夹</h3><p>登录平台后点「同步收藏」，自动把收藏夹里的内容逐条保存；也可以每 10 分钟自动检查新收藏。</p></div>
-      <div class="card"><div class="icon">🖼️</div><h3>图片、视频、附件一起存</h3><p>正文里的图片、笔记视频、有道 / 印象笔记里的附件都下载到本地，原文没了也能看。</p></div>
-      <div class="card"><div class="icon">📝</div><h3>标准 Markdown</h3><p>每条收藏一篇 .md 笔记，带来源、作者、标签等信息。Obsidian、VS Code 或任何编辑器都能直接打开。</p></div>
-      <div class="card"><div class="icon">🗂️</div><h3>保留原有目录</h3><p>语雀、有道云笔记、印象笔记按原来的文件夹层级保存，表格、代码块、公式尽量原样还原。</p></div>
-      <div class="card"><div class="icon">🔒</div><h3>数据只在你的电脑上</h3><p>内容直接写进你选的本地文件夹，不经过我们的服务器，也不需要注册账号。</p></div>
-      <div class="card"><div class="icon">♻️</div><h3>不重复、可续传</h3><p>已保存的不会重复下载；图片没下完的会在下次同步时补齐。</p></div>
-      <div class="card"><div class="icon">📱</div><h3>手机转发就能存</h3><p>绑定你自己的微信 ClawBot、飞书、钉钉、QQ 或企业微信机器人，把链接、图片、视频、文件转发过去就自动归档；私聊发「查 关键词」还能搜笔记。</p></div>
-      <div class="card"><div class="icon">🔍</div><h3>图片里的字也能搜</h3><p>可选开启图片文字识别（OCR），在本机识别截图和图片里的文字，写进笔记里，方便搜索。</p></div>
-      <div class="card"><div class="icon">🧩</div><h3>免费、开源</h3><p>全部代码在 <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">GitHub</a> 公开（GPL-3.0），做了什么一目了然，也可以自己编译。</p></div>
+      <div class="card"><div class="icon">📥</div><h3>收藏一键存到本地</h3><p>登录平台点「同步收藏」，正文连同图片、视频、附件一起下载；语雀、有道等按原目录保存。已存的不重复，没下完的下次补齐，也能定时检查新收藏。</p></div>
+      <div class="card"><div class="icon">📱</div><h3>手机转发就能存</h3><p>把链接、图片、视频、文件转发给你自己的机器人，自动归档到笔记库；私聊发「查 关键词」就能搜笔记，图片里的文字也能识别后搜索。</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>本地、免费、开源</h3><p>每条收藏一篇标准 Markdown，Obsidian、VS Code 直接打开。数据只在你的电脑上，不用注册；代码在 <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">GitHub</a> 开源（GPL-3.0）。</p></div>
     </div>
   </section>
 
@@ -170,12 +174,37 @@
     <h2>支持的平台</h2>
     <p class="sub">每个平台在独立的浏览器窗口里登录一次即可，登录状态会被记住。</p>
     <div class="platforms">
-      <span>小红书</span><span>抖音</span><span>哔哩哔哩</span><span>知乎</span><span>微信文件传输助手</span>
-      <span>CSDN</span><span>百度贴吧</span><span>今日头条</span><span>语雀</span><span>印象笔记</span><span>有道云笔记</span><span>Notion</span><span>思源笔记</span><span>QQ空间</span><span>微博</span>
-      <span>浏览器书签<small>Edge / Chrome / 导入 HTML</small></span>
+      <span><img src="logos/xhs.png" alt="">小红书</span>
+      <span><img src="logos/douyin.png" alt="">抖音</span>
+      <span><img src="logos/bilibili.png" alt="">哔哩哔哩</span>
+      <span><img src="logos/zhihu.png" alt="">知乎</span>
+      <span><img src="logos/wechat.png" alt="">微信文件传输助手</span>
+      <span><img src="logos/csdn.png" alt="">CSDN</span>
+      <span><img src="logos/tieba.png" alt="">百度贴吧</span>
+      <span><img src="logos/toutiao.png" alt="">今日头条</span>
+      <span><img src="logos/yuque.png" alt="">语雀</span>
+      <span><img src="logos/yinxiang.png" alt="">印象笔记</span>
+      <span><img src="logos/youdao.png" alt="">有道云笔记</span>
+      <span><img src="logos/notion.png" alt="">Notion</span>
+      <span><img src="logos/siyuan.png" alt="">思源笔记</span>
+      <span><img src="logos/qzone.png" alt="">QQ空间</span>
+      <span><img src="logos/weibo.png" alt="">微博</span>
+      <span><img src="logos/bookmarks.png" alt="">浏览器书签<small>Edge / Chrome / 导入 HTML</small></span>
     </div>
-    <p class="sub" style="margin-top:18px">转发归档机器人：微信 ClawBot、飞书、钉钉、QQ、企业微信，可同时绑定。</p>
     <p class="sub" style="margin-top:18px">可选浏览器：Microsoft Edge、Chrome for Testing（软件内一键下载）、Firefox、QQ浏览器。</p>
+  </section>
+
+  <section id="bots">
+    <h2>支持的 Bot</h2>
+    <p class="sub">绑定你自己的机器人，手机上转发就能归档。五个可以同时用，只接受你本人的私聊。</p>
+    <div class="bots">
+      <div class="bot"><img src="logos/clawbot.png" alt=""><h3>微信 ClawBot</h3><p>微信里转发给 ClawBot</p></div>
+      <div class="bot"><img src="logos/feishu.png" alt=""><h3>飞书</h3><p>单聊自建应用机器人</p></div>
+      <div class="bot"><img src="logos/dingtalk.png" alt=""><h3>钉钉</h3><p>Stream 模式机器人</p></div>
+      <div class="bot"><img src="logos/qqbot.png" alt=""><h3>QQ</h3><p>QQ 开放平台机器人</p></div>
+      <div class="bot"><img src="logos/wecom.png" alt=""><h3>企业微信</h3><p>企业微信智能机器人</p></div>
+    </div>
+    <p class="sub" style="margin-top:18px">链接、图片、视频、文件、语音直接转发即可保存，链接会自动抓取全文；发「存 文字」保存纯文字，发「查 关键词」搜索笔记。</p>
   </section>
 
   <section id="how">
