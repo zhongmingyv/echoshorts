@@ -55,6 +55,7 @@
   section { margin-top: 64px; }
   section > h2 { font-size: 26px; margin-bottom: 8px; }
   section > p.sub { color: var(--muted); margin-bottom: 24px; }
+  section > h2 + div, section > h2 + details { margin-top: 20px; }
 
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 22px 22px 20px; }
@@ -161,7 +162,6 @@
 
   <section id="platforms">
     <h2>支持的平台</h2>
-    <p class="sub">每个平台在独立的浏览器窗口里登录一次即可，登录状态会被记住。</p>
     <div class="platforms">
       <span><img src="logos/xhs.png" alt="">小红书</span>
       <span><img src="logos/douyin.png" alt="">抖音</span>
@@ -180,12 +180,10 @@
       <span><img src="logos/weibo.png" alt="">微博</span>
       <span><img src="logos/bookmarks.png" alt="">浏览器书签<small>Edge / Chrome / 导入 HTML</small></span>
     </div>
-    <p class="sub" style="margin-top:18px">可选浏览器：Microsoft Edge、Chrome for Testing（软件内一键下载）、Firefox、QQ浏览器。</p>
   </section>
 
   <section id="bots">
     <h2>支持的 Bot</h2>
-    <p class="sub">绑定你自己的机器人，手机上转发就能归档。五个可以同时用，只接受你本人的私聊。</p>
     <div class="bots">
       <div class="bot"><img src="logos/clawbot.png" alt=""><h3>微信 ClawBot</h3><p>微信里转发给 ClawBot</p></div>
       <div class="bot"><img src="logos/feishu.png" alt=""><h3>飞书</h3><p>单聊自建应用机器人</p></div>
@@ -198,7 +196,6 @@
 
   <section id="how">
     <h2>使用方法</h2>
-    <p class="sub">四步开始，之后只需点「同步收藏」。</p>
     <div class="steps">
       <div class="card"><h3>下载安装</h3><p>Windows 运行安装包，无需管理员权限；Mac 打开 DMG，把归仓拖进「应用程序」。</p></div>
       <div class="card"><h3>选择笔记库</h3><p>点「选择…」指定一个本地文件夹，比如你的 Obsidian 库。</p></div>
