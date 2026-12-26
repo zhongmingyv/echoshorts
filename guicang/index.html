@@ -77,7 +77,7 @@
   .bot h3 { font-size: 16px; margin-top: 10px; }
   .bot p { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.6; }
 
-  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
   .steps .card { position: relative; padding-top: 50px; }
   .steps .card::before {
     counter-increment: step; content: counter(step);
@@ -201,6 +201,8 @@
       <div class="card"><h3>选择笔记库</h3><p>点「选择…」指定一个本地文件夹，比如你的 Obsidian 库。</p></div>
       <div class="card"><h3>打开平台并登录</h3><p>点平台按钮，在弹出的浏览器窗口里登录该平台。</p></div>
       <div class="card"><h3>同步收藏</h3><p>点「同步收藏」，内容就会一篇篇出现在笔记库里。</p></div>
+      <div class="card"><h3>扫码绑定 Bot</h3><p>点主窗口「绑定 Bot」里的平台：微信用手机扫码绑定 ClawBot；飞书、钉钉、QQ、企业微信按提示发送配对码。之后转发给它的内容就会自动存进笔记库。</p></div>
+      <div class="card"><h3>提问搜索</h3><p>在手机上私聊机器人发「查 关键词」，归仓在你的电脑上搜索笔记库，把找到的内容直接回复到手机上，回复数字查看全文。</p></div>
     </div>
   </section>
 
