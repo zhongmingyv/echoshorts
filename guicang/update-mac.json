@@ -1,0 +1,8 @@
+{
+    "version":  "1.0.7",
+    "url":  "https://echoshorts.win/guicang/guicang-mac-1.0.7.dmg",
+    "sha256":  "26b7efa5cf6d3163f5a65b61123a77c4dfe2adad15161bc71347a6e9af52d8c2",
+    "size":  67420646,
+    "notes":  "- 新增飞书、钉钉、QQ、企业微信机器人：和微信 ClawBot 一样转发即可归档，私聊「查 关键词」检索笔记\n- 新增 Notion 和思源笔记同步\n- 图片文字识别（OCR）：可自动识别新归档的图片，也可补识别历史图片\n- 启动后自动采集收藏、开机自启动，机器人消息中断后自动恢复\n- ClawBot 新增「对话记录」窗口；修复扫码登录卡住，以及小红书跳转到 rednote.com 时抓不到全文\n- 新增 Mac 版（Apple 芯片）\n- 升级信息改为签名校验，更安全",
+    "published":  "2026-12-26"
+}

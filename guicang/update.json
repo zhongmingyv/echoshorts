@@ -1,8 +1,8 @@
 {
-  "version": "1.0.5",
-  "url": "https://echoshorts.win/guicang/guicang-setup-1.0.5.exe",
-  "sha256": "4779f7f89acd74044d8a0fddd570939b2dc8b89aa62018fd2a73e4fc762060d8",
-  "size": 24301824,
-  "notes": "ClawBot 支持在微信中扫码登录小红书等平台。修复小红书扫码后重抓全文时可能用错浏览器、页面加载慢导致抓取失败的问题，改进登录、验证和链接异常提示。保留现有 ClawBot 绑定。",
-  "published": "2026-12-20"
+    "version":  "1.0.7",
+    "url":  "https://echoshorts.win/guicang/guicang-setup-1.0.7.exe",
+    "sha256":  "c7f38b3f0dca72b841ac685db77655f654e6f8a2da09e4e58a988f77736829a7",
+    "size":  27595280,
+    "notes":  "- 新增飞书、钉钉、QQ、企业微信机器人：和微信 ClawBot 一样转发即可归档，私聊「查 关键词」检索笔记\n- 新增 Notion 和思源笔记同步\n- 图片文字识别（OCR）：可自动识别新归档的图片，也可补识别历史图片\n- 启动后自动采集收藏、开机自启动，机器人消息中断后自动恢复\n- ClawBot 新增「对话记录」窗口；修复扫码登录卡住，以及小红书跳转到 rednote.com 时抓不到全文\n- 新增 Mac 版（Apple 芯片）\n- 升级信息改为签名校验，更安全",
+    "published":  "2026-12-26"
 }
