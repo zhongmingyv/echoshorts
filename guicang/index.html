@@ -154,8 +154,6 @@
         <a class="btn primary" href="guicang-mac.dmg" data-track="download" data-track-label="hero_mac">⬇ Mac 版</a>
         <a class="btn" href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener" data-track="cta_click" data-track-label="github_hero">开源代码</a>
       </div>
-      <div class="meta" id="meta">Windows 10 / 11（64 位） · macOS 13 及以上（Apple 芯片） · 免费开源 · 自动更新</div>
-      <div class="meta">源代码：<a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">github.com/zhongmingyv/guicang</a>（GPL-3.0）</div>
     </div>
     <div class="art"><img src="logo.png" alt="归仓图标"></div>
   </div>
@@ -288,8 +286,6 @@
 // 从 update.json 读取最新版本号、大小和发布日期，显示在下载按钮旁。
 fetch('update.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (info) {
   var size = info.size ? '约 ' + (info.size / 1048576).toFixed(1) + ' MB' : '';
-  var parts = ['最新版本 ' + info.version, size, info.published ? info.published + ' 发布' : ''].filter(Boolean);
-  document.getElementById('meta').textContent = parts.join(' · ') + ' · Windows 10 / 11 · macOS 13+（Apple 芯片） · 免费开源 · 自动更新';
   document.getElementById('meta2').textContent = '版本 ' + info.version + '。Windows 10 / 11（64 位，' + (size || '') + '）；macOS 13 及以上（Apple 芯片）。免费开源。';
 }).catch(function () {});
 </script>
