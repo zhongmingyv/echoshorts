@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>归仓 · 把各平台的收藏存进你自己的本地笔记库</title>
-<meta name="description" content="归仓：把小红书、抖音、B站、知乎、微信、CSDN、贴吧、今日头条、语雀、印象笔记、有道云笔记、QQ空间、微博和浏览器书签里的收藏，连同图片和视频，保存为本地 Markdown 笔记。免费下载，支持 Obsidian 和 VS Code。">
+<meta name="description" content="归仓：把小红书、抖音、B站、知乎、微信、CSDN、贴吧、今日头条、语雀、印象笔记、有道云笔记、Notion、思源笔记、QQ空间、微博和浏览器书签里的收藏，连同图片和视频，保存为本地 Markdown 笔记；手机上转发给微信、飞书、钉钉、QQ、企业微信机器人也能存。免费开源，支持 Windows 和 Mac，Obsidian、VS Code 直接打开。">
 <link rel="icon" href="favicon.ico">
 <style>
   :root {
@@ -40,6 +40,7 @@
   .hero p.lead { color: #c9c9c9; font-size: 18px; margin-top: 14px; }
   .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; align-items: center; }
   .hero .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .hero .meta a { color: var(--muted); text-decoration: underline; }
   .hero .art { display: flex; justify-content: center; }
   .hero .art img { width: 240px; height: 240px; border-radius: 40px; box-shadow: 0 20px 60px rgba(227, 176, 75, 0.18); }
 
@@ -128,6 +129,7 @@
     <a href="#how">使用方法</a>
     <a href="#security">安全</a>
     <a href="#faq">常见问题</a>
+    <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener" data-track="cta_click" data-track-label="github_nav">GitHub</a>
     <a href="../">EchoShorts.Win</a>
   </nav>
 </header>
@@ -136,12 +138,14 @@
   <div class="hero">
     <div>
       <h1>各平台的收藏，<br><em>归仓</em>到你自己的笔记库</h1>
-      <p class="lead">小红书、抖音、B站、知乎、微信、语雀、有道云笔记……收藏夹里的内容连同图片、视频和附件，一键保存成本地 Markdown 笔记。不怕原文删除，不怕平台关停，随时搜索、随时重读。</p>
+      <p class="lead">小红书、抖音、B站、知乎、微信、语雀、有道云笔记、Notion……收藏夹里的内容连同图片、视频和附件，一键保存成本地 Markdown 笔记。手机上看到好内容，转发给自己的微信、飞书、钉钉、QQ 或企业微信机器人，也能直接存进笔记库。不怕原文删除，不怕平台关停，随时搜索、随时重读。</p>
       <div class="actions">
-        <a class="btn primary" id="download" href="guicang-setup.exe" data-track="download" data-track-label="hero">⬇ 免费下载 Windows 版</a>
-        <a class="btn" href="#how">怎么用</a>
+        <a class="btn primary" id="download" href="guicang-setup.exe" data-track="download" data-track-label="hero">⬇ Windows 版</a>
+        <a class="btn primary" href="guicang-mac.dmg" data-track="download" data-track-label="hero_mac">⬇ Mac 版</a>
+        <a class="btn" href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener" data-track="cta_click" data-track-label="github_hero">开源代码</a>
       </div>
-      <div class="meta" id="meta">Windows 10 / 11 · 64 位 · 安装后自动更新</div>
+      <div class="meta" id="meta">Windows 10 / 11（64 位） · macOS 13 及以上（Apple 芯片） · 免费开源 · 自动更新</div>
+      <div class="meta">源代码：<a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">github.com/zhongmingyv/guicang</a>（GPL-3.0）</div>
     </div>
     <div class="art"><img src="logo.png" alt="归仓图标"></div>
   </div>
@@ -156,6 +160,9 @@
       <div class="card"><div class="icon">🗂️</div><h3>保留原有目录</h3><p>语雀、有道云笔记、印象笔记按原来的文件夹层级保存，表格、代码块、公式尽量原样还原。</p></div>
       <div class="card"><div class="icon">🔒</div><h3>数据只在你的电脑上</h3><p>内容直接写进你选的本地文件夹，不经过我们的服务器，也不需要注册账号。</p></div>
       <div class="card"><div class="icon">♻️</div><h3>不重复、可续传</h3><p>已保存的不会重复下载；图片没下完的会在下次同步时补齐。</p></div>
+      <div class="card"><div class="icon">📱</div><h3>手机转发就能存</h3><p>绑定你自己的微信 ClawBot、飞书、钉钉、QQ 或企业微信机器人，把链接、图片、视频、文件转发过去就自动归档；私聊发「查 关键词」还能搜笔记。</p></div>
+      <div class="card"><div class="icon">🔍</div><h3>图片里的字也能搜</h3><p>可选开启图片文字识别（OCR），在本机识别截图和图片里的文字，写进笔记里，方便搜索。</p></div>
+      <div class="card"><div class="icon">🧩</div><h3>免费、开源</h3><p>全部代码在 <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">GitHub</a> 公开（GPL-3.0），做了什么一目了然，也可以自己编译。</p></div>
     </div>
   </section>
 
@@ -164,9 +171,10 @@
     <p class="sub">每个平台在独立的浏览器窗口里登录一次即可，登录状态会被记住。</p>
     <div class="platforms">
       <span>小红书</span><span>抖音</span><span>哔哩哔哩</span><span>知乎</span><span>微信文件传输助手</span>
-      <span>CSDN</span><span>百度贴吧</span><span>今日头条</span><span>语雀</span><span>印象笔记</span><span>有道云笔记</span><span>QQ空间</span><span>微博</span>
+      <span>CSDN</span><span>百度贴吧</span><span>今日头条</span><span>语雀</span><span>印象笔记</span><span>有道云笔记</span><span>Notion</span><span>思源笔记</span><span>QQ空间</span><span>微博</span>
       <span>浏览器书签<small>Edge / Chrome / 导入 HTML</small></span>
     </div>
+    <p class="sub" style="margin-top:18px">转发归档机器人：微信 ClawBot、飞书、钉钉、QQ、企业微信，可同时绑定。</p>
     <p class="sub" style="margin-top:18px">可选浏览器：Microsoft Edge、Chrome for Testing（软件内一键下载）、Firefox、QQ浏览器。</p>
   </section>
 
@@ -174,7 +182,7 @@
     <h2>使用方法</h2>
     <p class="sub">四步开始，之后只需点「同步收藏」。</p>
     <div class="steps">
-      <div class="card"><h3>下载安装</h3><p>运行安装包，无需管理员权限，几秒装好。</p></div>
+      <div class="card"><h3>下载安装</h3><p>Windows 运行安装包，无需管理员权限；Mac 打开 DMG，把归仓拖进「应用程序」。</p></div>
       <div class="card"><h3>选择笔记库</h3><p>点「选择…」指定一个本地文件夹，比如你的 Obsidian 库。</p></div>
       <div class="card"><h3>打开平台并登录</h3><p>点平台按钮，在弹出的浏览器窗口里登录该平台。</p></div>
       <div class="card"><h3>同步收藏</h3><p>点「同步收藏」，内容就会一篇篇出现在笔记库里。</p></div>
@@ -205,14 +213,14 @@
 
   <section id="security">
     <h2>软件安全</h2>
-    <p class="sub">归仓不上传你的任何数据。下载的内容直接保存在你自己的电脑上。</p>
+    <p class="sub">归仓不上传你的任何数据。下载的内容直接保存在你自己的电脑上。代码全部开源，可以自己检查。</p>
     <div class="grid">
-      <div class="card"><div class="icon">🚫</div><h3>任何数据都不上传</h3><p>收藏内容、图片视频、账号信息和同步记录都不会发到我们或任何第三方的服务器。我们没有收集这些数据的后台。</p></div>
+      <div class="card"><div class="icon">🚫</div><h3>任何数据都不上传</h3><p>收藏内容、图片视频、账号信息和同步记录都不会发到我们的服务器，我们也没有收集这些数据的后台。用机器人归档时，消息只在你自己绑定的平台和你的电脑之间传递。</p></div>
       <div class="card"><div class="icon">💾</div><h3>下载后直接存到本地</h3><p>内容从平台下载后直接写进你选的本地文件夹，不经过中转服务器。文件归你所有，删掉文件夹就彻底删掉了。</p></div>
       <div class="card"><div class="icon">👤</div><h3>无需注册账号</h3><p>归仓本身没有账号体系。平台登录在独立的浏览器窗口里完成，账号密码直接提交给平台，归仓不保存也不读取。</p></div>
       <div class="card"><div class="icon">🧱</div><h3>与日常浏览器隔离</h3><p>使用单独的浏览器配置目录，不读写你平时浏览器里的密码、Cookie 和历史记录（书签功能只读取书签文件）。</p></div>
-      <div class="card"><div class="icon">✅</div><h3>更新包会校验</h3><p>安装包只在本站发布。自动更新时会校验文件的 SHA-256，校验不通过就不安装。</p></div>
-      <div class="card"><div class="icon">🔌</div><h3>只连接必要的地址</h3><p>同步时只访问你登录的平台本身；与本站的唯一通信是检查新版本，不附带任何个人数据。</p></div>
+      <div class="card"><div class="icon">✅</div><h3>更新经过签名校验</h3><p>安装包由 GitHub 公开构建，在本站和 GitHub 发布。升级信息带有数字签名，自动更新时先验证签名，再校验安装包的 SHA-256，任一不通过就不安装。</p></div>
+      <div class="card"><div class="icon">🔌</div><h3>只连接必要的地址</h3><p>同步时只访问你登录的平台本身，机器人只连你绑定的平台；与本站的唯一通信是检查新版本，不附带任何个人数据。</p></div>
     </div>
   </section>
 
@@ -220,9 +228,11 @@
     <h2>常见问题</h2>
     <details><summary>需要先安装 Obsidian 吗？</summary><p>不需要。笔记库就是一个普通文件夹，里面是标准 Markdown 文件。软件里可以选择用 Obsidian、VS Code 或文件资源管理器打开；没装的话会带你去下载页。</p></details>
     <details><summary>运行安装包时 Windows 提示“已保护你的电脑”怎么办？</summary><p>这是因为安装包暂未购买代码签名证书。点「更多信息」→「仍要运行」即可。安装包只从本站下载，软件更新时会校验文件的 SHA-256。</p></details>
+    <details><summary>Mac 上第一次打开提示“无法验证开发者”怎么办？</summary><p>Mac 版暂未做 Apple 公证。打开一次后，到「系统设置 → 隐私与安全性」，在下方点「仍要打开」即可，之后的自动更新不需要再操作。目前只支持 Apple 芯片（M1 及以后）的 Mac，系统需 macOS 13 或更新。</p></details>
     <details><summary>会影响我平时用的浏览器吗？</summary><p>不会。归仓为每个浏览器使用单独的配置目录，不读写你日常浏览器的数据（浏览器书签功能只读取书签文件）。</p></details>
-    <details><summary>怎么更新？</summary><p>软件每天会自动检查一次新版本，有更新时询问你，同意后自动下载安装并重新打开；也可以点窗口底部的「检查更新」。设置和同步记录在更新后都会保留。</p></details>
+    <details><summary>怎么更新？</summary><p>软件每天会自动检查一次新版本，有更新时询问你，同意后自动下载安装并重新打开；Windows 版也可以点窗口底部的「检查更新」，Mac 版在菜单里选「检查更新…」。设置和同步记录在更新后都会保留。</p></details>
     <details><summary>收藏很多，会被平台限制吗？</summary><p>归仓按正常浏览节奏逐条读取，遇到登录或安全验证会自动暂停并提示你处理，下次同步从中断处继续。</p></details>
+    <details><summary>代码在哪里？可以自己编译吗？</summary><p>可以。源代码在 <a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">github.com/zhongmingyv/guicang</a>，采用 GPL-3.0 许可证，每个版本的安装包都由 GitHub Actions 公开构建，也能在 <a href="https://github.com/zhongmingyv/guicang/releases" target="_blank" rel="noopener">Releases</a> 下载。欢迎提 Issue 反馈问题。</p></details>
     <details><summary>QQ浏览器的书签怎么导入？</summary><p>QQ浏览器的书签文件是加密的，无法直接读取。请在 QQ浏览器里「收藏 → 导出收藏」为 HTML 文件，然后在归仓点「浏览器书签 ▾ → 导入 HTML 书签文件」。</p></details>
   </section>
 
@@ -231,16 +241,18 @@
       <img src="logo.png" alt="">
       <div class="text">
         <h2>下载归仓</h2>
-        <p id="meta2">适用于 Windows 10 / 11（64 位）。免费使用。</p>
+        <p id="meta2">Windows 10 / 11（64 位）；macOS 13 及以上（Apple 芯片）。免费开源。</p>
       </div>
-      <a class="btn primary" href="guicang-setup.exe" data-track="download" data-track-label="bottom">⬇ 免费下载</a>
+      <a class="btn primary" href="guicang-setup.exe" data-track="download" data-track-label="bottom">⬇ Windows 版</a>
+      <a class="btn primary" href="guicang-mac.dmg" data-track="download" data-track-label="bottom_mac">⬇ Mac 版</a>
+      <a class="btn" href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener" data-track="cta_click" data-track-label="github_bottom">GitHub</a>
     </div>
   </section>
 </main>
 
 <footer>
   意见反馈：<a data-track="cta_click" data-track-label="email" href="mailto:supports@echoshorts.win?subject=%E5%BD%92%E4%BB%93%20%E6%84%8F%E8%A7%81%E5%8F%8D%E9%A6%88">supports@echoshorts.win</a>
-  <div style="margin-top:6px"><a href="../">EchoShorts.Win</a> · © 2026</div>
+  <div style="margin-top:6px"><a href="https://github.com/zhongmingyv/guicang" target="_blank" rel="noopener">GitHub 源代码</a> · <a href="../">EchoShorts.Win</a> · © 2026</div>
 </footer>
 
 <script>
@@ -248,16 +260,17 @@
 fetch('update.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (info) {
   var size = info.size ? '约 ' + (info.size / 1048576).toFixed(1) + ' MB' : '';
   var parts = ['最新版本 ' + info.version, size, info.published ? info.published + ' 发布' : ''].filter(Boolean);
-  document.getElementById('meta').textContent = parts.join(' · ') + ' · Windows 10 / 11 · 64 位 · 安装后自动更新';
-  document.getElementById('meta2').textContent = '版本 ' + info.version + (size ? '，' + size : '') + '。适用于 Windows 10 / 11（64 位），免费使用。';
+  document.getElementById('meta').textContent = parts.join(' · ') + ' · Windows 10 / 11 · macOS 13+（Apple 芯片） · 免费开源 · 自动更新';
+  document.getElementById('meta2').textContent = '版本 ' + info.version + '。Windows 10 / 11（64 位，' + (size || '') + '）；macOS 13 及以上（Apple 芯片）。免费开源。';
 }).catch(function () {});
 </script>
 <script>
 // Clarity 自定义事件：统计「下载归仓」按钮的点击次数（统计脚本加载失败时不影响下载）。
 document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href$="guicang-setup.exe"]');
+  var a = e.target.closest && e.target.closest('a[href$="guicang-setup.exe"], a[href$="guicang-mac.dmg"]');
   if (!a) return;
-  try { window.clarity && window.clarity('event', 'guicang_download'); } catch (err) {}
+  var mac = /\.dmg$/.test(a.getAttribute('href'));
+  try { window.clarity && window.clarity('event', mac ? 'guicang_download_mac' : 'guicang_download'); } catch (err) {}
 }, true);
 </script>
 </body>
