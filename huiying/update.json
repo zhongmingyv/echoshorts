@@ -1,9 +1,9 @@
 {
-    "version":  "1.0.7",
-    "url":  "https://echoshorts.win/huiying/huiying-setup-1.0.7.exe",
-    "sha256":  "e6a302dc5d6d888c964f2ae2d694e84b1e8eda28c5a4025f31c8fff74a6f365c",
-    "size":  46943938,
-    "notes":  "",
-    "notes_en":  "",
+    "version":  "1.0.8",
+    "url":  "https://echoshorts.win/huiying/huiying-setup-1.0.8.exe",
+    "sha256":  "f0219f6cf6a0a6a65c376dd6d0416dc5246ee30b3eeb1fc65e9cdad63773e5a2",
+    "size":  46952867,
+    "notes":  "新增命令行参数：--browser 指定浏览器、--url 打开指定网页、--auto-download 自动下载、--types 指定下载类型（mp4/m3u8/mp3）、--dir 保存目录。EchoShorts.exe --help 查看用法。",
+    "notes_en":  "New command-line options: --browser, --url to open a page, --auto-download, --types (mp4/m3u8/mp3) and --dir. Run EchoShorts.exe --help for usage.",
     "published":  "2026-12-27"
 }
