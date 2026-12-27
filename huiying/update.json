@@ -1,9 +1,9 @@
 {
-    "version":  "1.0.3",
-    "url":  "https://echoshorts.win/huiying/huiying-setup-1.0.3.exe",
-    "sha256":  "dcc38eb8841b23527c6961508d7d451c9a1bf5869ff320f8403e40f9c0f0d704",
-    "size":  46943758,
-    "notes":  "修复：哔哩哔哩英文版页面（/en/video/…）以及稍后再看、播放列表里的视频识别不到的问题。",
-    "notes_en":  "Fixed: Bilibili videos on English pages (/en/video/…), Watch Later and playlists were not detected.",
-    "published":  "2026-12-19"
+    "version":  "1.0.4",
+    "url":  "https://echoshorts.win/huiying/huiying-setup-1.0.4.exe",
+    "sha256":  "13040c979082407279cc5d2e9b0d44c2614954f13a8253b5b1f832d880e6842f",
+    "size":  46935749,
+    "notes":  "",
+    "notes_en":  "",
+    "published":  "2026-12-27"
 }
